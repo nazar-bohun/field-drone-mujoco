@@ -1,1 +1,0 @@
-"""Viam service models."""

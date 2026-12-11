@@ -17,5 +17,6 @@ output/
 Viam-Sim-Jam-Claude/
 Viam-Sim-Jam-Claude.zip
 artifacts/results/live/
+legacy/artifacts/results/live/
 *.tar.gz
 *.tgz
