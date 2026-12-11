@@ -1,2 +1,3 @@
 viam-sdk==0.86.0
-typing-extensions
+Pillow>=10,<13
+typing-extensions>=4.11,<5

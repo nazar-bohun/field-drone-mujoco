@@ -1,0 +1,254 @@
+{
+  "modules": [
+    {
+      "type": "registry",
+      "name": "viam-labs_isaac-sim",
+      "module_id": "viam-labs:isaac-sim",
+      "version": "latest"
+    },
+    {
+      "type": "registry",
+      "name": "hackathons_field-drone-mujoco",
+      "module_id": "hackathons:field-drone-mujoco",
+      "version": "latest"
+    }
+  ],
+  "components": [
+    {
+      "name": "sim-world",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:world",
+      "attributes": {
+        "real_time": true,
+        "props": [
+          {
+            "name": "home-pad",
+            "type": "cube",
+            "position": [
+              0,
+              0,
+              0.005
+            ],
+            "size": 1,
+            "scale": [
+              0.27,
+              0.25,
+              0.01
+            ],
+            "color": [
+              0.1,
+              0.48,
+              0.31
+            ],
+            "fixed": true
+          },
+          {
+            "name": "observation-pad",
+            "type": "cube",
+            "position": [
+              0.6,
+              0,
+              0.005
+            ],
+            "size": 1,
+            "scale": [
+              0.27,
+              0.25,
+              0.01
+            ],
+            "color": [
+              0.1,
+              0.31,
+              0.52
+            ],
+            "fixed": true
+          },
+          {
+            "name": "water",
+            "type": "cube",
+            "position": [
+              0.34,
+              0.48,
+              0.003
+            ],
+            "size": 1,
+            "scale": [
+              1.32,
+              0.35,
+              0.006
+            ],
+            "color": [
+              0.04,
+              0.47,
+              0.53
+            ],
+            "fixed": true
+          },
+          {
+            "name": "opposite-bank",
+            "type": "cube",
+            "position": [
+              0.34,
+              0.69,
+              0.025
+            ],
+            "size": 1,
+            "scale": [
+              1.32,
+              0.08,
+              0.05
+            ],
+            "color": [
+              0.25,
+              0.42,
+              0.22
+            ],
+            "fixed": true
+          },
+          {
+            "name": "shade-post",
+            "type": "cube",
+            "position": [
+              0.42,
+              0.19,
+              0.145
+            ],
+            "size": 1,
+            "scale": [
+              0.045,
+              0.19,
+              0.29
+            ],
+            "color": [
+              0.52,
+              0.4,
+              0.26
+            ],
+            "fixed": true
+          },
+          {
+            "name": "drone",
+            "type": "cube",
+            "position": [
+              0,
+              0,
+              0.045
+            ],
+            "size": 1,
+            "scale": [
+              0.15,
+              0.11,
+              0.07
+            ],
+            "color": [
+              0.96,
+              0.52,
+              0.08
+            ],
+            "fixed": false
+          },
+          {
+            "name": "marker",
+            "type": "cube",
+            "position": [
+              0.6,
+              0.19,
+              0.07
+            ],
+            "size": 1,
+            "scale": [
+              0.09,
+              0.055,
+              0.14
+            ],
+            "color": [
+              1,
+              0.01,
+              0.93
+            ],
+            "fixed": false
+          }
+        ],
+        "lighting": {
+          "lights": [
+            {
+              "type": "directional",
+              "position": [
+                -1.3,
+                0.19,
+                0.52
+              ],
+              "direction": [
+                1,
+                0,
+                -0.24
+              ],
+              "color": [
+                0.92,
+                0.92,
+                0.92
+              ],
+              "shadows": true
+            },
+            {
+              "type": "directional",
+              "position": [
+                0.15,
+                -1.1,
+                0.7
+              ],
+              "direction": [
+                0,
+                1,
+                -0.45
+              ],
+              "color": [
+                0.23,
+                0.23,
+                0.23
+              ],
+              "shadows": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "scene-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 300,
+          "y": -1030,
+          "z": 740
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "target": [
+          0.3,
+          0.1,
+          0.045
+        ],
+        "width": 640,
+        "height": 480,
+        "fov_deg": 42
+      }
+    }
+  ],
+  "services": [
+    {
+      "name": "simjam-test",
+      "api": "rdk:service:generic",
+      "model": "hackathons:field-drone-mujoco:simjam-test",
+      "attributes": {
+        "world": "sim-world",
+        "camera": "scene-cam",
+        "backend": "isaac",
+        "lighting": "shadow"
+      }
+    }
+  ]
+}

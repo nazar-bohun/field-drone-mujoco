@@ -1,58 +1,76 @@
-# TODO: your simulation's name
+# HydroDrone · Viam Sim Jam
 
-<!-- Sim Jam entry. Replace every TODO. Judges score "can a developer who has
-     never seen this run it?" from this file alone. -->
+Can a drone leave its home pad, collect a reading at a stream and get back with 10 Wh in reserve? HydroDrone tests that decision with a scripted transfer, a simulator-measured landing position and a camera-visible gauge. The orange block represents the drone. The magenta gauge represents a fixed, synthetic 18.5 °C reading. The experiment measures mission decisions and visual detection. Aircraft flight dynamics and real hydrogen endurance require separate measurements.
 
-TODO: two or three sentences. What is the scene, what does the robot do, and
-what does a passing run look like?
+## Run the judged test
 
-- Simulator: TODO MuJoCo on a laptop | MuJoCo in the cloud | Isaac Sim in the cloud
-- Module: `hackathons:simjam-template`
-- Team: TODO
-- Video: TODO
+1. Open **Hackathons → Sim Jam → field-drone-mujoco**. The machine must be **Live**. Open **CONTROL → scene-cam** to see the green home pad and blue sampling pad. [Judged MuJoCo machine](https://app.viam.com/machine/52cbdd6f-a3e3-4afb-bc62-3d3ca74fb567)
+2. Open the generic service **simjam-test** and expand **DoCommand**. In the JSON box, execute `{"command":"reset"}`, then `{"command":"run"}`. If the control view has no service card, use **CONFIGURE → simjam-test → Test → DoCommand**.
+3. Expect `passed: true`, one sample and 10 Wh remaining. The module reads the drone pose before and after capturing the gauge. Both positions must be within 5 cm of the sampling site. It independently verifies the final home pose and energy reserve. Execute `{"command":"status"}` to retrieve that same result.
 
-## Run it
+To try another case, execute `{"command":"reset","case":"hidden"}` with the case name below, then execute `{"command":"run"}`. The energy model charges 10 Wh each for outbound transfer, the sampling attempt and return.
 
-<!-- For a stranger with a Viam account and nothing else. -->
+| Reset case | Starting budget | Expected decision | Samples | Final energy | Verdict |
+|---|---:|---|---:|---:|---|
+| `go` | 40 Wh | GO | 1 | 10 Wh | PASS |
+| `hold` | 30 Wh | HOLD at home | 0 | 30 Wh | PASS |
+| `forced` | 30 Wh | GO under injected fault | 1 | 0 Wh | FAIL, reserve depleted |
+| `hidden` | 40 Wh | GO with gauge outside view | 0 | 10 Wh | FAIL, sample unverified |
 
-1. Create a machine in the Viam app.
-2. CONFIGURE tab, JSON view, paste [`machine-configs/mujoco.json`](machine-configs/mujoco.json) or [`machine-configs/isaac.json`](machine-configs/isaac.json), whichever simulator this entry uses. Save.
-3. TODO: start the simulator (laptop viam-server, or Start simulation in the app).
-4. TODO: what to wait for in LOGS, and how long the first start takes.
+## Reproduce on an Apple Silicon Mac
 
-## Run the task
+From a terminal with Python 3.11 or 3.12 and a desktop graphics session, run the following. The native harness renders the checked-in scene geometry and directional lights in MuJoCo and uses the same mission scorer as the Viam service.
 
-Send these to the `simjam-test` service (CONFIGURE tab, the service's DoCommand box):
+```sh
+git clone https://github.com/nazar-bohun/field-drone-mujoco.git
+cd field-drone-mujoco
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt 'mujoco==3.3.7' 'Pillow==11.3.0'
+python -m unittest discover -s tests
+python tools/local_mujoco.py --out artifacts/results/my-local-run --repetitions 3
+open artifacts/results/my-local-run/default-go-site.jpg
+python -m src.energy
+```
 
-| Command | Returns |
-| --- | --- |
-| `{"command": "reset"}` | `{"reset": true}` |
-| `{"command": "run"}` | `{"passed": true or false, "summary": "...", "metrics": {...}}` |
-| `{"command": "status"}` | The last `run` result |
+**Recorded result.** Native MuJoCo 3.3.7 on Apple Silicon produced all four expected verdicts in three repeats under each of two lighting conditions, 24 trials total. In a successful run, 639 gauge pixels passed the detector under the default light and 342 under the low light. Removing the shade post in a control render showed that its shadow darkened 94.8% of the selected gauge pixels by at least 12 intensity levels. These images and pose readings came from the local native harness. [Trial receipts](artifacts/results/local-mujoco/results.json) · [Default light](artifacts/results/local-mujoco/default-go-site.jpg) · [Shadow](artifacts/results/local-mujoco/shadow-go-site.jpg) · [Hidden gauge](artifacts/results/local-mujoco/default-hidden-site.jpg)
 
-TODO: what `run` does and how it decides pass or fail. The task itself is `run_task` in [`src/models/simjam_test.py`](src/models/simjam_test.py).
+## Deploy to Viam and compare engines
 
-## What can go wrong
+| Machine | Simulator host | Default config | Shadow config |
+|---|---|---|---|
+| `field-drone-mujoco`, judged | Apple Silicon Mac running `viam-server` | [MuJoCo](machine-configs/mujoco.json) | [MuJoCo shadow](machine-configs/mujoco-shadow.json) |
+| `field-drone-isaac`, comparison | Viam cloud GPU running Isaac Sim | [Isaac](machine-configs/isaac.json) | [Isaac shadow](machine-configs/isaac-shadow.json) |
 
-TODO
+1. For a fresh deployment, create or select the intended machine in **Hackathons → Sim Jam**. For MuJoCo, follow its **Set up your machine** instructions on the Mac and wait for **Live**. For Isaac, select a separate machine and start the cloud simulation after saving its Isaac configuration. Cloud GPU time accrues while the simulation is running. [Viam simulation setup](https://docs.viam.com/simulate/set-up-a-simulation/)
+2. In **CONFIGURE → JSON**, merge the selected file’s `modules`, `components` and `services` entries into the machine configuration. Preserve the event’s `keep-sim-running` fragment. Select the same published `hackathons:field-drone-mujoco` version on both machines and record each simulator module’s version. Save, then open `scene-cam` and verify the scene. Each service uses the named resources `sim-world` and `scene-cam`. [Module manifest](meta.json)
+3. From this checkout, sign into the Viam CLI using `viam login`. Find the part using `viam machines part list --machine=<machine-id>` and set `PART_ID` to its ID. Set `SIM_VERSION` and `MODULE_VERSION` to the installed versions shown on its CONFIGURE tab. Collect three repeats per case in a new directory. The runner verifies each saved JPEG against the exact frame scored by the service.
 
-## Assets
+```sh
+python tools/viam_trials.py --engine mujoco --lighting default --part-id "$PART_ID" \
+  --host 'Apple Silicon Mac' --engine-version "$SIM_VERSION" --module-version "$MODULE_VERSION" \
+  --output artifacts/results/live/mujoco-default
+```
 
-<!-- Meshes, USD files, textures: source and license for each. Large files
-     stay out of Git; link them. -->
+4. Repeat on the Isaac machine with its part ID, simulator version, `--engine isaac`, `--host 'Viam cloud GPU'` and output `isaac-default` under the same parent directory. Apply each engine’s shadow config, then repeat with `--lighting shadow` and output directories `mujoco-shadow` and `isaac-shadow`. Restore the judged machine’s default configuration for the next reviewer.
+5. Compare the live verdicts, landing errors, reserves, runtimes and lighting images. The local Mac and cloud GPU have different host costs and latencies.
 
-TODO
+```sh
+python tools/compare.py --mujoco artifacts/results/live/mujoco-default \
+  --isaac artifacts/results/live/isaac-default \
+  --mujoco-shadow artifacts/results/live/mujoco-shadow \
+  --isaac-shadow artifacts/results/live/isaac-shadow \
+  --output artifacts/results/live/comparison.md
+```
 
-## Develop
+The checked-in trial receipts establish the native MuJoCo result. Published module installation, live Viam runs and Isaac agreement are pending verification in this snapshot. If a service is unavailable, check the machine’s LOGS for its simulator or mission module startup error. A camera or network error is reported separately from an expected mission failure.
 
-| Do | Command, from this directory |
-| --- | --- |
-| Rename the module (once, first) | `python3 scripts/rename.py <your-module>` |
-| Register the module (once) | `viam module create --name <your-module> --public-namespace hackathons`, then `viam module update` |
-| Publish a version | `viam module build start --version 0.0.1 --from-source --wait` |
-| Hot reload onto one machine | `viam module reload --part-id <part id>` |
-| Build locally | `./setup.sh && ./build.sh` |
+To inspect the machine with Codex, add Viam’s OAuth connection with `codex mcp add viam --url https://app.viam.com/mcp`. Sign in with your event account and use `codex mcp login viam` if prompted to authenticate separately. Ask Codex to find your selected part, show `scene-cam` with `GetImages` and inspect the latest `simjam-test` status. [Viam MCP](https://docs.viam.com/reference/mcp/) · [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 
-## License
+## What hydrogen buys in this model
 
-Apache-2.0. See [LICENSE](LICENSE).
+The week starts at the field site. A 2 W recorder needs 336 Wh for 168 hours. A 60 Wh return leg and a 20 Wh post-return reserve bring the zero-sun requirement to **416 Wh at the site**. With 400 Wh, the controller records for **160 hours**, then returns. It checks both source power limits before spending another hour at the site.
+
+The equal-mass example starts at takeoff. Both designs carry a 2 kg power system on the same assumed airframe with the same payload and solar hardware. The battery design carries 2 kg at 230 usable Wh/kg. The hybrid carries a 0.400 kg battery, 0.400 kg stack, 1.000 kg empty tank, 0.174 kg auxiliaries and 0.026 kg hydrogen. At 50% net stack efficiency and a hydrogen lower heating value of 33.33 kWh/kg, this supplies 433.29 Wh from fuel plus 92 Wh from the battery. Both pay 60 Wh outbound. With zero sun the battery design records **160 h** and the hybrid reaches the **168 h** observation limit. With a continuous 2 W of usable solar, both reach 168 h. Substituting measured masses, loads, net efficiency and hourly sunlight is the next engineering check. [Energy model](src/energy.py) · [Checks](tests/test_energy.py)
+
+[Apache 2.0 license](LICENSE) · [Sim Jam submission requirements](https://github.com/viamrobotics/sim-jam)

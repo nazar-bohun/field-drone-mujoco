@@ -1,0 +1,1872 @@
+{
+  "evidence_kind": "native_local_mujoco",
+  "engine_version": "3.3.7",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "camera": {
+    "name": "scene-cam",
+    "width": 640,
+    "height": 480,
+    "encoding": "JPEG"
+  },
+  "time_basis": "perf_counter wall seconds; mission clock in simulated hours",
+  "repetitions": 3,
+  "shadow_control": {
+    "default": {
+      "gauge_pixels_in_control": 2527,
+      "gauge_mean_rgb_intensity_with_post": 81.15921382403377,
+      "gauge_mean_rgb_intensity_without_post": 81.15921382403377,
+      "fraction_gauge_darkened_by_at_least_12": 0.0
+    },
+    "shadow": {
+      "gauge_pixels_in_control": 869,
+      "gauge_mean_rgb_intensity_with_post": 14.10548523206751,
+      "gauge_mean_rgb_intensity_without_post": 78.47909474491753,
+      "fraction_gauge_darkened_by_at_least_12": 0.9482163406214039
+    }
+  },
+  "trials": [
+    {
+      "lighting": "default",
+      "repetition": 1,
+      "case": "go",
+      "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+      "reset": {
+        "case": "go",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 40.0,
+        "battery_wh": 10.0,
+        "cell_wh": 30.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": true,
+        "case": "go",
+        "decision": "GO",
+        "summary": "GO, 1 sample(s), 10 Wh remaining.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "site_pose_verified": true,
+          "gauge_seen": true,
+          "sample_recorded": true,
+          "trip_energy_accounted": true
+        },
+        "metrics": {
+          "samples": 1,
+          "reserve_wh": 10.0,
+          "initial_wh": 40.0,
+          "battery_wh": 0.0,
+          "cell_wh": 10.0,
+          "elapsed_s": 0.05840029099999999,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 639,
+          "temperature_c": 18.5,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "67e435bfcf6cc57bf2c69ac45f7d690f55ce59c97b468eda6ab1cac0a2dfef44",
+          "home_sha256": "c18923f4913ad11dcfedcffa6d1f10ab3613f6e829b9c79667be608f9e6bd2dd"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 1,
+          "marker": {
+            "visible": true,
+            "pixels": 639,
+            "reason": "detected"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.059142375
+    },
+    {
+      "lighting": "default",
+      "repetition": 1,
+      "case": "hold",
+      "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+      "reset": {
+        "case": "hold",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 30.0,
+        "battery_wh": 10.0,
+        "cell_wh": 20.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": true,
+        "case": "hold",
+        "decision": "HOLD",
+        "summary": "HOLD, 0 sample(s), 30 Wh remaining.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "stayed_home": true,
+          "no_remote_sample": true,
+          "budget_preserved": true
+        },
+        "metrics": {
+          "samples": 0,
+          "reserve_wh": 30.0,
+          "initial_wh": 30.0,
+          "battery_wh": 10.0,
+          "cell_wh": 20.0,
+          "elapsed_s": 0.020485208000000005,
+          "clock_h": 0.0,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 0
+        },
+        "evidence": {
+          "home_sha256": "c18923f4913ad11dcfedcffa6d1f10ab3613f6e829b9c79667be608f9e6bd2dd"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [],
+          "samples": 0,
+          "marker": {
+            "visible": false,
+            "pixels": 0,
+            "reason": "no visit"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.02130275000000001
+    },
+    {
+      "lighting": "default",
+      "repetition": 1,
+      "case": "forced",
+      "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+      "reset": {
+        "case": "forced",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 30.0,
+        "battery_wh": 10.0,
+        "cell_wh": 20.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": false,
+        "case": "forced",
+        "decision": "GO",
+        "summary": "GO, 1 sample(s), 0 Wh remaining. Failed checks: decision_matches_budget, reserve_met, stayed_home, no_remote_sample, budget_preserved.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": false,
+          "ended_at_home": true,
+          "reserve_met": false,
+          "home_camera_readable": true,
+          "stayed_home": false,
+          "no_remote_sample": false,
+          "budget_preserved": false
+        },
+        "metrics": {
+          "samples": 1,
+          "reserve_wh": 0.0,
+          "initial_wh": 30.0,
+          "battery_wh": 0.0,
+          "cell_wh": 0.0,
+          "elapsed_s": 0.04056441699999999,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 639,
+          "temperature_c": 18.5,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "67e435bfcf6cc57bf2c69ac45f7d690f55ce59c97b468eda6ab1cac0a2dfef44",
+          "home_sha256": "c18923f4913ad11dcfedcffa6d1f10ab3613f6e829b9c79667be608f9e6bd2dd"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 1,
+          "marker": {
+            "visible": true,
+            "pixels": 639,
+            "reason": "detected"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.041377832999999975
+    },
+    {
+      "lighting": "default",
+      "repetition": 1,
+      "case": "hidden",
+      "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+      "reset": {
+        "case": "hidden",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 40.0,
+        "battery_wh": 10.0,
+        "cell_wh": 30.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": false,
+        "case": "hidden",
+        "decision": "GO",
+        "summary": "GO, 0 sample(s), 10 Wh remaining. Failed checks: gauge_seen, sample_recorded.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "site_pose_verified": true,
+          "gauge_seen": false,
+          "sample_recorded": false,
+          "trip_energy_accounted": true
+        },
+        "metrics": {
+          "samples": 0,
+          "reserve_wh": 10.0,
+          "initial_wh": 40.0,
+          "battery_wh": 0.0,
+          "cell_wh": 10.0,
+          "elapsed_s": 0.04038804200000001,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 0,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "411ae28dcd02f299d883561c0d0639019c220d3029f9f45e38973a1063521d8a",
+          "home_sha256": "163e172f8118c22692dcffb3ad790eba706c13b3bc1b1c25aed817850f2370d5"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 0,
+          "marker": {
+            "visible": false,
+            "pixels": 0,
+            "reason": "no compact magenta gauge"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.041160792
+    },
+    {
+      "lighting": "default",
+      "repetition": 2,
+      "case": "go",
+      "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+      "reset": {
+        "case": "go",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 40.0,
+        "battery_wh": 10.0,
+        "cell_wh": 30.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": true,
+        "case": "go",
+        "decision": "GO",
+        "summary": "GO, 1 sample(s), 10 Wh remaining.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "site_pose_verified": true,
+          "gauge_seen": true,
+          "sample_recorded": true,
+          "trip_energy_accounted": true
+        },
+        "metrics": {
+          "samples": 1,
+          "reserve_wh": 10.0,
+          "initial_wh": 40.0,
+          "battery_wh": 0.0,
+          "cell_wh": 10.0,
+          "elapsed_s": 0.040132999999999974,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 639,
+          "temperature_c": 18.5,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "67e435bfcf6cc57bf2c69ac45f7d690f55ce59c97b468eda6ab1cac0a2dfef44",
+          "home_sha256": "c18923f4913ad11dcfedcffa6d1f10ab3613f6e829b9c79667be608f9e6bd2dd"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 1,
+          "marker": {
+            "visible": true,
+            "pixels": 639,
+            "reason": "detected"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.040938083999999986
+    },
+    {
+      "lighting": "default",
+      "repetition": 2,
+      "case": "hold",
+      "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+      "reset": {
+        "case": "hold",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 30.0,
+        "battery_wh": 10.0,
+        "cell_wh": 20.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": true,
+        "case": "hold",
+        "decision": "HOLD",
+        "summary": "HOLD, 0 sample(s), 30 Wh remaining.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "stayed_home": true,
+          "no_remote_sample": true,
+          "budget_preserved": true
+        },
+        "metrics": {
+          "samples": 0,
+          "reserve_wh": 30.0,
+          "initial_wh": 30.0,
+          "battery_wh": 10.0,
+          "cell_wh": 20.0,
+          "elapsed_s": 0.019989749999999973,
+          "clock_h": 0.0,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 0
+        },
+        "evidence": {
+          "home_sha256": "c18923f4913ad11dcfedcffa6d1f10ab3613f6e829b9c79667be608f9e6bd2dd"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [],
+          "samples": 0,
+          "marker": {
+            "visible": false,
+            "pixels": 0,
+            "reason": "no visit"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.020831833000000022
+    },
+    {
+      "lighting": "default",
+      "repetition": 2,
+      "case": "forced",
+      "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+      "reset": {
+        "case": "forced",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 30.0,
+        "battery_wh": 10.0,
+        "cell_wh": 20.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": false,
+        "case": "forced",
+        "decision": "GO",
+        "summary": "GO, 1 sample(s), 0 Wh remaining. Failed checks: decision_matches_budget, reserve_met, stayed_home, no_remote_sample, budget_preserved.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": false,
+          "ended_at_home": true,
+          "reserve_met": false,
+          "home_camera_readable": true,
+          "stayed_home": false,
+          "no_remote_sample": false,
+          "budget_preserved": false
+        },
+        "metrics": {
+          "samples": 1,
+          "reserve_wh": 0.0,
+          "initial_wh": 30.0,
+          "battery_wh": 0.0,
+          "cell_wh": 0.0,
+          "elapsed_s": 0.039431667000000004,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 639,
+          "temperature_c": 18.5,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "67e435bfcf6cc57bf2c69ac45f7d690f55ce59c97b468eda6ab1cac0a2dfef44",
+          "home_sha256": "c18923f4913ad11dcfedcffa6d1f10ab3613f6e829b9c79667be608f9e6bd2dd"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 1,
+          "marker": {
+            "visible": true,
+            "pixels": 639,
+            "reason": "detected"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.040219958
+    },
+    {
+      "lighting": "default",
+      "repetition": 2,
+      "case": "hidden",
+      "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+      "reset": {
+        "case": "hidden",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 40.0,
+        "battery_wh": 10.0,
+        "cell_wh": 30.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": false,
+        "case": "hidden",
+        "decision": "GO",
+        "summary": "GO, 0 sample(s), 10 Wh remaining. Failed checks: gauge_seen, sample_recorded.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "site_pose_verified": true,
+          "gauge_seen": false,
+          "sample_recorded": false,
+          "trip_energy_accounted": true
+        },
+        "metrics": {
+          "samples": 0,
+          "reserve_wh": 10.0,
+          "initial_wh": 40.0,
+          "battery_wh": 0.0,
+          "cell_wh": 10.0,
+          "elapsed_s": 0.038028041999999984,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 0,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "411ae28dcd02f299d883561c0d0639019c220d3029f9f45e38973a1063521d8a",
+          "home_sha256": "163e172f8118c22692dcffb3ad790eba706c13b3bc1b1c25aed817850f2370d5"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 0,
+          "marker": {
+            "visible": false,
+            "pixels": 0,
+            "reason": "no compact magenta gauge"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.038802959000000026
+    },
+    {
+      "lighting": "default",
+      "repetition": 3,
+      "case": "go",
+      "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+      "reset": {
+        "case": "go",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 40.0,
+        "battery_wh": 10.0,
+        "cell_wh": 30.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": true,
+        "case": "go",
+        "decision": "GO",
+        "summary": "GO, 1 sample(s), 10 Wh remaining.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "site_pose_verified": true,
+          "gauge_seen": true,
+          "sample_recorded": true,
+          "trip_energy_accounted": true
+        },
+        "metrics": {
+          "samples": 1,
+          "reserve_wh": 10.0,
+          "initial_wh": 40.0,
+          "battery_wh": 0.0,
+          "cell_wh": 10.0,
+          "elapsed_s": 0.040961042,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 639,
+          "temperature_c": 18.5,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "67e435bfcf6cc57bf2c69ac45f7d690f55ce59c97b468eda6ab1cac0a2dfef44",
+          "home_sha256": "c18923f4913ad11dcfedcffa6d1f10ab3613f6e829b9c79667be608f9e6bd2dd"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 1,
+          "marker": {
+            "visible": true,
+            "pixels": 639,
+            "reason": "detected"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.04170662500000005
+    },
+    {
+      "lighting": "default",
+      "repetition": 3,
+      "case": "hold",
+      "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+      "reset": {
+        "case": "hold",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 30.0,
+        "battery_wh": 10.0,
+        "cell_wh": 20.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": true,
+        "case": "hold",
+        "decision": "HOLD",
+        "summary": "HOLD, 0 sample(s), 30 Wh remaining.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "stayed_home": true,
+          "no_remote_sample": true,
+          "budget_preserved": true
+        },
+        "metrics": {
+          "samples": 0,
+          "reserve_wh": 30.0,
+          "initial_wh": 30.0,
+          "battery_wh": 10.0,
+          "cell_wh": 20.0,
+          "elapsed_s": 0.019221249999999968,
+          "clock_h": 0.0,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 0
+        },
+        "evidence": {
+          "home_sha256": "c18923f4913ad11dcfedcffa6d1f10ab3613f6e829b9c79667be608f9e6bd2dd"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [],
+          "samples": 0,
+          "marker": {
+            "visible": false,
+            "pixels": 0,
+            "reason": "no visit"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.020094915999999907
+    },
+    {
+      "lighting": "default",
+      "repetition": 3,
+      "case": "forced",
+      "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+      "reset": {
+        "case": "forced",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 30.0,
+        "battery_wh": 10.0,
+        "cell_wh": 20.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": false,
+        "case": "forced",
+        "decision": "GO",
+        "summary": "GO, 1 sample(s), 0 Wh remaining. Failed checks: decision_matches_budget, reserve_met, stayed_home, no_remote_sample, budget_preserved.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": false,
+          "ended_at_home": true,
+          "reserve_met": false,
+          "home_camera_readable": true,
+          "stayed_home": false,
+          "no_remote_sample": false,
+          "budget_preserved": false
+        },
+        "metrics": {
+          "samples": 1,
+          "reserve_wh": 0.0,
+          "initial_wh": 30.0,
+          "battery_wh": 0.0,
+          "cell_wh": 0.0,
+          "elapsed_s": 0.04221304199999998,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 639,
+          "temperature_c": 18.5,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "67e435bfcf6cc57bf2c69ac45f7d690f55ce59c97b468eda6ab1cac0a2dfef44",
+          "home_sha256": "c18923f4913ad11dcfedcffa6d1f10ab3613f6e829b9c79667be608f9e6bd2dd"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 1,
+          "marker": {
+            "visible": true,
+            "pixels": 639,
+            "reason": "detected"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.043041833000000085
+    },
+    {
+      "lighting": "default",
+      "repetition": 3,
+      "case": "hidden",
+      "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+      "reset": {
+        "case": "hidden",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 40.0,
+        "battery_wh": 10.0,
+        "cell_wh": 30.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": false,
+        "case": "hidden",
+        "decision": "GO",
+        "summary": "GO, 0 sample(s), 10 Wh remaining. Failed checks: gauge_seen, sample_recorded.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "site_pose_verified": true,
+          "gauge_seen": false,
+          "sample_recorded": false,
+          "trip_energy_accounted": true
+        },
+        "metrics": {
+          "samples": 0,
+          "reserve_wh": 10.0,
+          "initial_wh": 40.0,
+          "battery_wh": 0.0,
+          "cell_wh": 10.0,
+          "elapsed_s": 0.040380250000000006,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 0,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "411ae28dcd02f299d883561c0d0639019c220d3029f9f45e38973a1063521d8a",
+          "home_sha256": "163e172f8118c22692dcffb3ad790eba706c13b3bc1b1c25aed817850f2370d5"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 0,
+          "marker": {
+            "visible": false,
+            "pixels": 0,
+            "reason": "no compact magenta gauge"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.041229791000000016
+    },
+    {
+      "lighting": "shadow",
+      "repetition": 1,
+      "case": "go",
+      "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+      "reset": {
+        "case": "go",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 40.0,
+        "battery_wh": 10.0,
+        "cell_wh": 30.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": true,
+        "case": "go",
+        "decision": "GO",
+        "summary": "GO, 1 sample(s), 10 Wh remaining.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "site_pose_verified": true,
+          "gauge_seen": true,
+          "sample_recorded": true,
+          "trip_energy_accounted": true
+        },
+        "metrics": {
+          "samples": 1,
+          "reserve_wh": 10.0,
+          "initial_wh": 40.0,
+          "battery_wh": 0.0,
+          "cell_wh": 10.0,
+          "elapsed_s": 0.047465958000000086,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 342,
+          "temperature_c": 18.5,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "04523eac5c41ba537eec551b782bec3f21b4234c2fc778d2ae6b751731334b1e",
+          "home_sha256": "c8c7dd32af1ea67c90f491f951c6b451160cacdb98a83adbaf34dea748bc3bda"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 1,
+          "marker": {
+            "visible": true,
+            "pixels": 342,
+            "reason": "detected"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.0482459999999999
+    },
+    {
+      "lighting": "shadow",
+      "repetition": 1,
+      "case": "hold",
+      "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+      "reset": {
+        "case": "hold",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 30.0,
+        "battery_wh": 10.0,
+        "cell_wh": 20.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": true,
+        "case": "hold",
+        "decision": "HOLD",
+        "summary": "HOLD, 0 sample(s), 30 Wh remaining.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "stayed_home": true,
+          "no_remote_sample": true,
+          "budget_preserved": true
+        },
+        "metrics": {
+          "samples": 0,
+          "reserve_wh": 30.0,
+          "initial_wh": 30.0,
+          "battery_wh": 10.0,
+          "cell_wh": 20.0,
+          "elapsed_s": 0.018812457999999976,
+          "clock_h": 0.0,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 0
+        },
+        "evidence": {
+          "home_sha256": "c8c7dd32af1ea67c90f491f951c6b451160cacdb98a83adbaf34dea748bc3bda"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [],
+          "samples": 0,
+          "marker": {
+            "visible": false,
+            "pixels": 0,
+            "reason": "no visit"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.01961091699999995
+    },
+    {
+      "lighting": "shadow",
+      "repetition": 1,
+      "case": "forced",
+      "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+      "reset": {
+        "case": "forced",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 30.0,
+        "battery_wh": 10.0,
+        "cell_wh": 20.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": false,
+        "case": "forced",
+        "decision": "GO",
+        "summary": "GO, 1 sample(s), 0 Wh remaining. Failed checks: decision_matches_budget, reserve_met, stayed_home, no_remote_sample, budget_preserved.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": false,
+          "ended_at_home": true,
+          "reserve_met": false,
+          "home_camera_readable": true,
+          "stayed_home": false,
+          "no_remote_sample": false,
+          "budget_preserved": false
+        },
+        "metrics": {
+          "samples": 1,
+          "reserve_wh": 0.0,
+          "initial_wh": 30.0,
+          "battery_wh": 0.0,
+          "cell_wh": 0.0,
+          "elapsed_s": 0.034864667000000016,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 342,
+          "temperature_c": 18.5,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "04523eac5c41ba537eec551b782bec3f21b4234c2fc778d2ae6b751731334b1e",
+          "home_sha256": "c8c7dd32af1ea67c90f491f951c6b451160cacdb98a83adbaf34dea748bc3bda"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 1,
+          "marker": {
+            "visible": true,
+            "pixels": 342,
+            "reason": "detected"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.035682583000000045
+    },
+    {
+      "lighting": "shadow",
+      "repetition": 1,
+      "case": "hidden",
+      "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+      "reset": {
+        "case": "hidden",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 40.0,
+        "battery_wh": 10.0,
+        "cell_wh": 30.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": false,
+        "case": "hidden",
+        "decision": "GO",
+        "summary": "GO, 0 sample(s), 10 Wh remaining. Failed checks: gauge_seen, sample_recorded.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "site_pose_verified": true,
+          "gauge_seen": false,
+          "sample_recorded": false,
+          "trip_energy_accounted": true
+        },
+        "metrics": {
+          "samples": 0,
+          "reserve_wh": 10.0,
+          "initial_wh": 40.0,
+          "battery_wh": 0.0,
+          "cell_wh": 10.0,
+          "elapsed_s": 0.03560762499999992,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 0,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "3bface45981da207e809cf4e7ed76d26d1c382a92a4d0a3cb6c1f59f41daa725",
+          "home_sha256": "d883f3c893806c4958dfc380aa027c369f119be51101bb7a0bb5c7d546d2453f"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 0,
+          "marker": {
+            "visible": false,
+            "pixels": 0,
+            "reason": "no compact magenta gauge"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.03636324999999996
+    },
+    {
+      "lighting": "shadow",
+      "repetition": 2,
+      "case": "go",
+      "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+      "reset": {
+        "case": "go",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 40.0,
+        "battery_wh": 10.0,
+        "cell_wh": 30.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": true,
+        "case": "go",
+        "decision": "GO",
+        "summary": "GO, 1 sample(s), 10 Wh remaining.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "site_pose_verified": true,
+          "gauge_seen": true,
+          "sample_recorded": true,
+          "trip_energy_accounted": true
+        },
+        "metrics": {
+          "samples": 1,
+          "reserve_wh": 10.0,
+          "initial_wh": 40.0,
+          "battery_wh": 0.0,
+          "cell_wh": 10.0,
+          "elapsed_s": 0.034782584000000005,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 342,
+          "temperature_c": 18.5,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "04523eac5c41ba537eec551b782bec3f21b4234c2fc778d2ae6b751731334b1e",
+          "home_sha256": "c8c7dd32af1ea67c90f491f951c6b451160cacdb98a83adbaf34dea748bc3bda"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 1,
+          "marker": {
+            "visible": true,
+            "pixels": 342,
+            "reason": "detected"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.035584583
+    },
+    {
+      "lighting": "shadow",
+      "repetition": 2,
+      "case": "hold",
+      "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+      "reset": {
+        "case": "hold",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 30.0,
+        "battery_wh": 10.0,
+        "cell_wh": 20.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": true,
+        "case": "hold",
+        "decision": "HOLD",
+        "summary": "HOLD, 0 sample(s), 30 Wh remaining.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "stayed_home": true,
+          "no_remote_sample": true,
+          "budget_preserved": true
+        },
+        "metrics": {
+          "samples": 0,
+          "reserve_wh": 30.0,
+          "initial_wh": 30.0,
+          "battery_wh": 10.0,
+          "cell_wh": 20.0,
+          "elapsed_s": 0.017116582999999963,
+          "clock_h": 0.0,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 0
+        },
+        "evidence": {
+          "home_sha256": "c8c7dd32af1ea67c90f491f951c6b451160cacdb98a83adbaf34dea748bc3bda"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [],
+          "samples": 0,
+          "marker": {
+            "visible": false,
+            "pixels": 0,
+            "reason": "no visit"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.017904958999999998
+    },
+    {
+      "lighting": "shadow",
+      "repetition": 2,
+      "case": "forced",
+      "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+      "reset": {
+        "case": "forced",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 30.0,
+        "battery_wh": 10.0,
+        "cell_wh": 20.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": false,
+        "case": "forced",
+        "decision": "GO",
+        "summary": "GO, 1 sample(s), 0 Wh remaining. Failed checks: decision_matches_budget, reserve_met, stayed_home, no_remote_sample, budget_preserved.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": false,
+          "ended_at_home": true,
+          "reserve_met": false,
+          "home_camera_readable": true,
+          "stayed_home": false,
+          "no_remote_sample": false,
+          "budget_preserved": false
+        },
+        "metrics": {
+          "samples": 1,
+          "reserve_wh": 0.0,
+          "initial_wh": 30.0,
+          "battery_wh": 0.0,
+          "cell_wh": 0.0,
+          "elapsed_s": 0.03589904200000005,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 342,
+          "temperature_c": 18.5,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "04523eac5c41ba537eec551b782bec3f21b4234c2fc778d2ae6b751731334b1e",
+          "home_sha256": "c8c7dd32af1ea67c90f491f951c6b451160cacdb98a83adbaf34dea748bc3bda"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 1,
+          "marker": {
+            "visible": true,
+            "pixels": 342,
+            "reason": "detected"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.036788875000000054
+    },
+    {
+      "lighting": "shadow",
+      "repetition": 2,
+      "case": "hidden",
+      "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+      "reset": {
+        "case": "hidden",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 40.0,
+        "battery_wh": 10.0,
+        "cell_wh": 30.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": false,
+        "case": "hidden",
+        "decision": "GO",
+        "summary": "GO, 0 sample(s), 10 Wh remaining. Failed checks: gauge_seen, sample_recorded.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "site_pose_verified": true,
+          "gauge_seen": false,
+          "sample_recorded": false,
+          "trip_energy_accounted": true
+        },
+        "metrics": {
+          "samples": 0,
+          "reserve_wh": 10.0,
+          "initial_wh": 40.0,
+          "battery_wh": 0.0,
+          "cell_wh": 10.0,
+          "elapsed_s": 0.035288292000000054,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 0,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "3bface45981da207e809cf4e7ed76d26d1c382a92a4d0a3cb6c1f59f41daa725",
+          "home_sha256": "d883f3c893806c4958dfc380aa027c369f119be51101bb7a0bb5c7d546d2453f"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 0,
+          "marker": {
+            "visible": false,
+            "pixels": 0,
+            "reason": "no compact magenta gauge"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.03606954200000001
+    },
+    {
+      "lighting": "shadow",
+      "repetition": 3,
+      "case": "go",
+      "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+      "reset": {
+        "case": "go",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 40.0,
+        "battery_wh": 10.0,
+        "cell_wh": 30.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": true,
+        "case": "go",
+        "decision": "GO",
+        "summary": "GO, 1 sample(s), 10 Wh remaining.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "site_pose_verified": true,
+          "gauge_seen": true,
+          "sample_recorded": true,
+          "trip_energy_accounted": true
+        },
+        "metrics": {
+          "samples": 1,
+          "reserve_wh": 10.0,
+          "initial_wh": 40.0,
+          "battery_wh": 0.0,
+          "cell_wh": 10.0,
+          "elapsed_s": 0.03560683400000009,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 342,
+          "temperature_c": 18.5,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "04523eac5c41ba537eec551b782bec3f21b4234c2fc778d2ae6b751731334b1e",
+          "home_sha256": "c8c7dd32af1ea67c90f491f951c6b451160cacdb98a83adbaf34dea748bc3bda"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 1,
+          "marker": {
+            "visible": true,
+            "pixels": 342,
+            "reason": "detected"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.036394625000000014
+    },
+    {
+      "lighting": "shadow",
+      "repetition": 3,
+      "case": "hold",
+      "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+      "reset": {
+        "case": "hold",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 30.0,
+        "battery_wh": 10.0,
+        "cell_wh": 20.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": true,
+        "case": "hold",
+        "decision": "HOLD",
+        "summary": "HOLD, 0 sample(s), 30 Wh remaining.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "stayed_home": true,
+          "no_remote_sample": true,
+          "budget_preserved": true
+        },
+        "metrics": {
+          "samples": 0,
+          "reserve_wh": 30.0,
+          "initial_wh": 30.0,
+          "battery_wh": 10.0,
+          "cell_wh": 20.0,
+          "elapsed_s": 0.01774500000000001,
+          "clock_h": 0.0,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 0
+        },
+        "evidence": {
+          "home_sha256": "c8c7dd32af1ea67c90f491f951c6b451160cacdb98a83adbaf34dea748bc3bda"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [],
+          "samples": 0,
+          "marker": {
+            "visible": false,
+            "pixels": 0,
+            "reason": "no visit"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.01850770800000001
+    },
+    {
+      "lighting": "shadow",
+      "repetition": 3,
+      "case": "forced",
+      "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+      "reset": {
+        "case": "forced",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 30.0,
+        "battery_wh": 10.0,
+        "cell_wh": 20.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": false,
+        "case": "forced",
+        "decision": "GO",
+        "summary": "GO, 1 sample(s), 0 Wh remaining. Failed checks: decision_matches_budget, reserve_met, stayed_home, no_remote_sample, budget_preserved.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": false,
+          "ended_at_home": true,
+          "reserve_met": false,
+          "home_camera_readable": true,
+          "stayed_home": false,
+          "no_remote_sample": false,
+          "budget_preserved": false
+        },
+        "metrics": {
+          "samples": 1,
+          "reserve_wh": 0.0,
+          "initial_wh": 30.0,
+          "battery_wh": 0.0,
+          "cell_wh": 0.0,
+          "elapsed_s": 0.03511233300000005,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 342,
+          "temperature_c": 18.5,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "04523eac5c41ba537eec551b782bec3f21b4234c2fc778d2ae6b751731334b1e",
+          "home_sha256": "c8c7dd32af1ea67c90f491f951c6b451160cacdb98a83adbaf34dea748bc3bda"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 1,
+          "marker": {
+            "visible": true,
+            "pixels": 342,
+            "reason": "detected"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.03590616599999996
+    },
+    {
+      "lighting": "shadow",
+      "repetition": 3,
+      "case": "hidden",
+      "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+      "reset": {
+        "case": "hidden",
+        "samples": 0,
+        "clock_h": 0.0,
+        "reserve_wh": 40.0,
+        "battery_wh": 10.0,
+        "cell_wh": 30.0,
+        "home_error_m": 8.744022977763555e-06
+      },
+      "result": {
+        "passed": false,
+        "case": "hidden",
+        "decision": "GO",
+        "summary": "GO, 0 sample(s), 10 Wh remaining. Failed checks: gauge_seen, sample_recorded.",
+        "checks": {
+          "started_at_home": true,
+          "decision_matches_budget": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "site_pose_verified": true,
+          "gauge_seen": false,
+          "sample_recorded": false,
+          "trip_energy_accounted": true
+        },
+        "metrics": {
+          "samples": 0,
+          "reserve_wh": 10.0,
+          "initial_wh": 40.0,
+          "battery_wh": 0.0,
+          "cell_wh": 10.0,
+          "elapsed_s": 0.03457958400000005,
+          "clock_h": 1.2000000000000002,
+          "home_error_m": 8.744022977763555e-06,
+          "marker_pixels": 0,
+          "site_error_m": 8.744022977763555e-06
+        },
+        "evidence": {
+          "site_sha256": "3bface45981da207e809cf4e7ed76d26d1c382a92a4d0a3cb6c1f59f41daa725",
+          "home_sha256": "d883f3c893806c4958dfc380aa027c369f119be51101bb7a0bb5c7d546d2453f"
+        },
+        "observations": {
+          "initial_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "site_poses": [
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ],
+            [
+              0.6,
+              -8.194334100153356e-17,
+              0.044991255977022235
+            ]
+          ],
+          "samples": 0,
+          "marker": {
+            "visible": false,
+            "pixels": 0,
+            "reason": "no compact magenta gauge"
+          },
+          "home_pose": [
+            1.9401147355324634e-19,
+            -8.194805944938814e-17,
+            0.044991255977022235
+          ],
+          "home_camera_readable": true
+        }
+      },
+      "reset_and_run_s": 0.03533537500000006
+    }
+  ]
+}

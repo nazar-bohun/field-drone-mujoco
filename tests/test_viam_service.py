@@ -1,0 +1,106 @@
+"""Check the SDK service contract with simulated RPC responses, without a machine."""
+
+import base64
+import hashlib
+from io import BytesIO
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import AsyncMock, patch
+
+from PIL import Image, ImageDraw
+from tools.viam_trials import collect
+
+try:
+    from viam.components.camera import Camera
+    from viam.components.generic import Generic as World
+    from viam.media.video import CameraMimeType, NamedImage
+    from viam.proto.app.robot import ComponentConfig
+    from viam.proto.common import ResponseMetadata
+    from viam.utils import dict_to_struct, struct_to_dict
+    from src.models.simjam_test import SimJamTest
+except ModuleNotFoundError as exc:
+    if exc.name != "viam":
+        raise
+    SimJamTest = None
+
+
+@unittest.skipIf(SimJamTest is None, "install the pinned Viam SDK for the service contract check")
+class ServiceContract(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.points = {}
+
+        async def world_call(command, **kwargs):
+            if command["command"] == "reset":
+                self.points.clear()
+                return {}
+            prop = command["prop"]
+            if command["command"] == "set_prop_pose":
+                self.points[prop] = command["position"]
+            return {"pose": {"position": self.points[prop]}}
+
+        async def rgb_read(**kwargs):
+            pixels = Image.new("RGB", (80, 60))
+            if self.points["marker"][0] < 1:
+                ImageDraw.Draw(pixels).rectangle((50, 25, 62, 36), fill=(255, 0, 255))
+            buffer = BytesIO()
+            pixels.save(buffer, "JPEG", quality=95)
+            return [NamedImage("color", buffer.getvalue(), CameraMimeType.JPEG)], ResponseMetadata()
+
+        resources = {
+            World.get_resource_name("sim-world"): AsyncMock(do_command=world_call),
+            Camera.get_resource_name("scene-cam"): AsyncMock(get_images=rgb_read),
+        }
+        config = ComponentConfig(name="simjam-test", attributes=dict_to_struct({"backend": "mujoco"}))
+        self.service = SimJamTest.new(config, resources)
+        sleeper = patch("src.models.simjam_test.asyncio.sleep", new=AsyncMock())
+        sleeper.start()
+        self.addCleanup(sleeper.stop)
+
+    async def test_reset_observations_verdict_and_persisted_frame(self):
+        for case, verdict, phase in (("go", True, "site"), ("hold", True, "home"),
+                                     ("forced", False, "site"), ("hidden", False, "site")):
+            receipt = await self.service.do_command({"command": "reset", "case": case})
+            self.assertTrue(receipt["reset"])
+            result = await self.service.do_command({"command": "run"})
+            self.assertEqual(result["passed"], verdict)
+            self.assertEqual(result["case"], case)
+            self.assertNotIn("infrastructure_error", result)
+            # SDK responses must survive the same protobuf boundary as a real DoCommand.
+            struct_to_dict(dict_to_struct(result))
+            self.assertEqual(await self.service.do_command({"command": "status"}), result)
+            evidence = await self.service.do_command({"command": "evidence", "phase": phase,
+                                                       "run_id": result["run_id"]})
+            self.assertEqual(hashlib.sha256(base64.b64decode(evidence["data"])).hexdigest(),
+                             result["evidence"][phase + "_sha256"])
+        await self.service.do_command({"command": "reset"})
+        with self.assertRaises(ValueError):
+            await self.service.do_command({"command": "evidence", "phase": "home", "run_id": result["run_id"]})
+
+    async def test_camera_error_is_distinct_from_intentional_negative_trial(self):
+        self.service.scene.camera.get_images = AsyncMock(side_effect=TimeoutError("no frame"))
+        result = await self.service.do_command({"command": "run", "case": "hidden"})
+        self.assertFalse(result["passed"])
+        self.assertTrue(result["infrastructure_error"])
+
+    async def test_repeat_runner_evidence_and_comparison(self):
+        # Both endpoints below are explicit in-process test doubles.
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            for engine in ("mujoco", "isaac"):
+                self.service.backend = engine
+                args = SimpleNamespace(engine=engine, output=root / engine, repeats=3,
+                                       lighting="default", host="test fixture", engine_version="fixture",
+                                       module_version="fixture")
+                self.assertTrue(await collect(args, self.service.do_command, "fixture-" + engine))
+            command = [sys.executable, "tools/compare.py", "--mujoco", str(root / "mujoco"),
+                       "--isaac", str(root / "isaac"), "--output", str(root / "report.md")]
+            subprocess.run(command, check=True, capture_output=True)
+            self.assertIn("3/3", (root / "report.md").read_text())
+            (root / "mujoco" / "go-1-site.jpg").write_bytes(b"corrupted")
+            broken = subprocess.run(command, capture_output=True)
+            self.assertNotEqual(broken.returncode, 0)
+            self.assertIn(b"frame does not match", broken.stderr)

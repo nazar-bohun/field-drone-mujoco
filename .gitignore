@@ -1,37 +1,21 @@
-# Python
+.DS_Store
 __pycache__/
 *.py[cod]
+.pytest_cache/
 venv/
 .venv/
-.installed
-*.egg-info/
-.ruff_cache/
-
-# Build output (viam module build and PyInstaller)
+.venv-*/
+.tools/
+.local/
 build/
 dist/
 *.spec
-
-# Editors and OS
-.vscode/
-.idea/
-.DS_Store
-
-# Keep heavy assets out of Git. Link to them or add a download step in the README.
-*.stl
-*.obj
-*.usd
-*.usda
-*.usdc
-*.usdz
-*.glb
-*.gltf
-*.fbx
-*.mp4
-*.mov
-*.webm
-
-# Never commit credentials
-*.env
-.env*
-viam.json
+*.egg-info/
+.env
+.env.*
+output/
+Viam-Sim-Jam-Claude/
+Viam-Sim-Jam-Claude.zip
+artifacts/results/live/
+*.tar.gz
+*.tgz

@@ -1,16 +1,16 @@
 {
   "$schema": "https://dl.viam.dev/module.schema.json",
-  "module_id": "hackathons:simjam-template",
+  "module_id": "hackathons:field-drone-mujoco",
   "visibility": "public",
-  "url": "https://github.com/viam-devrel/simjam-module-template",
-  "description": "TODO: one sentence on what your simulation does.",
+  "url": "https://github.com/nazar-bohun/field-drone-mujoco",
+  "description": "Test whether an environmental monitoring mission can collect a camera-confirmed sample and retain its return reserve.",
   "markdown_link": "README.md",
   "models": [
     {
       "api": "rdk:service:generic",
-      "model": "hackathons:simjam-template:simjam-test",
+      "model": "hackathons:field-drone-mujoco:simjam-test",
       "markdown_link": "README.md",
-      "short_description": "Resets the scene and runs the task once."
+      "short_description": "Reset, run and inspect the same reserve-aware mission in MuJoCo or Isaac Sim."
     }
   ],
   "entrypoint": "dist/main",
@@ -19,9 +19,6 @@
     "build": "./build.sh",
     "setup": "./setup.sh",
     "path": "dist/archive.tar.gz",
-    "arch": [
-      "linux/amd64",
-      "darwin/arm64"
-    ]
+    "arch": ["linux/amd64", "darwin/arm64"]
   }
 }

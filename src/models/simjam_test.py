@@ -1,108 +1,146 @@
-"""The simjam-test service: reset the scene, run the task once, report the result.
+"""Viam Sim Jam service. All recorded poses and RGB images come from its machine."""
 
-Judges and the Sim Jam check script send this service three DoCommands:
+import asyncio
+import base64
+from io import BytesIO
+import math
+from uuid import uuid4
 
-    {"command": "reset"}   -> {"reset": true}
-    {"command": "run"}     -> {"passed": true, "summary": "<one line>", "metrics": {...}}
-    {"command": "status"}  -> the last run's result
-
-Write your task in `run_task`, and anything your scene needs before a run in
-`reset`. Add attributes and dependencies as your scene needs them.
-"""
-
-import time
-from typing import ClassVar, Mapping, Optional, Sequence, Tuple
-
-from typing_extensions import Self
-from viam.components.generic import Generic as GenericComponent
-from viam.logging import getLogger
-from viam.proto.app.robot import ComponentConfig
-from viam.proto.common import ResourceName
-from viam.resource.base import ResourceBase
+from PIL import Image
+from viam.components.camera import Camera
+from viam.components.generic import Generic as World
+from viam.media.video import CameraMimeType
 from viam.resource.easy_resource import EasyResource
-from viam.resource.types import Model, ModelFamily
 from viam.services.generic import Generic
-from viam.utils import ValueTypes, struct_to_dict
+from viam.utils import struct_to_dict
 
-LOGGER = getLogger(__name__)
+from src.mission import CASES, HOME, reset_scene, run_mission
+
+
+class MachineScene:
+    def __init__(self, world, camera):
+        self.world = world
+        self.camera = camera
+
+    async def _place(self, prop, position):
+        await self.world.do_command({
+            "command": "set_prop_pose", "prop": prop, "position": list(position),
+            "orientation_wxyz": [1, 0, 0, 0],
+        }, timeout=10)
+
+    async def reset(self, hidden=False):
+        await self.world.do_command({"command": "reset"}, timeout=20)
+        target = (3.0, 1.8, 0.07) if hidden else (0.6, 0.19, 0.07)
+        await self._place("marker", target)
+        await self.move(HOME)
+        measured = await self._read_pose("marker")
+        if math.dist(measured[:2], target[:2]) > 0.05:
+            raise RuntimeError("Gauge position did not reset to the requested location")
+
+    async def move(self, position):
+        await self._place("drone", position)
+        # The plan uses scripted transfers between supported resting poses.
+        # Wait for physics and rendering before the mission reads the actual pose.
+        await asyncio.sleep(0.25)
+
+    async def _read_pose(self, prop):
+        reply = await self.world.do_command({"command": "get_prop_pose", "prop": prop}, timeout=10)
+        point = tuple(float(x) for x in reply["pose"]["position"])
+        if len(point) != 3 or not all(map(math.isfinite, point)):
+            raise ValueError(f"Invalid measured pose for {prop}")
+        return point
+
+    async def pose(self):
+        return await self._read_pose("drone")
+
+    async def capture(self):
+        # Discard the first cached render after a scene change, then request a new frame.
+        _, previous = await self.camera.get_images(timeout=12)
+        stamp = previous.captured_at if previous and previous.HasField("captured_at") else None
+        for _ in range(8):
+            await asyncio.sleep(0.15)
+            images, metadata = await self.camera.get_images(timeout=12)
+            if stamp is not None and metadata and metadata.HasField("captured_at") and metadata.captured_at == stamp:
+                continue
+            for image in images:
+                if image.mime_type == CameraMimeType.JPEG:
+                    return image.data
+                if image.mime_type == CameraMimeType.PNG:
+                    with Image.open(BytesIO(image.data)) as original:
+                        jpeg = BytesIO()
+                        original.convert("RGB").save(jpeg, format="JPEG", quality=95)
+                        return jpeg.getvalue()
+            raise RuntimeError("scene-cam returned no JPEG or PNG color image")
+        raise RuntimeError("scene-cam returned the same capture timestamp after the scene changed")
 
 
 class SimJamTest(Generic, EasyResource):
-    # The middle part is your module's name. scripts/rename.py sets it here, in meta.json and in the machine configs.
-    MODEL: ClassVar[Model] = Model(ModelFamily("hackathons", "simjam-template"), "simjam-test")
-
-    world: GenericComponent
-    last_result: Optional[dict] = None
+    MODEL = "hackathons:field-drone-mujoco:simjam-test"
 
     @classmethod
-    def new(cls, config: ComponentConfig, dependencies: Mapping[ResourceName, ResourceBase]) -> Self:
+    def validate_config(cls, config):
+        attrs = struct_to_dict(config.attributes)
+        if attrs.get("backend") not in ("mujoco", "isaac"):
+            raise ValueError("backend must identify the configured world: mujoco or isaac")
+        if attrs.get("lighting", "default") not in ("default", "shadow"):
+            raise ValueError("lighting must be default or shadow")
+        return [attrs.get("world", "sim-world"), attrs.get("camera", "scene-cam")], []
+
+    @classmethod
+    def new(cls, config, dependencies):
         resource = super().new(config, dependencies)
+        resource.lock = asyncio.Lock()
         resource.reconfigure(config, dependencies)
         return resource
 
-    @classmethod
-    def validate_config(cls, config: ComponentConfig) -> Tuple[Sequence[str], Sequence[str]]:
-        """Check the attributes and return the names of the resources this service depends on.
-
-        viam-server starts the required dependencies first and passes them to
-        `new` and `reconfigure`. TODO: add your arm, gripper, camera, ...
-        """
+    def reconfigure(self, config, dependencies):
+        names, _ = self.validate_config(config)
         attrs = struct_to_dict(config.attributes)
-        world = str(attrs.get("world", "sim-world"))
-        return [world], []
-
-    def reconfigure(self, config: ComponentConfig, dependencies: Mapping[ResourceName, ResourceBase]) -> None:
-        attrs = struct_to_dict(config.attributes)
-        world = str(attrs.get("world", "sim-world"))
-        self.world = dependencies[GenericComponent.get_resource_name(world)]
-        # TODO: read your other attributes and dependencies here.
-
-    async def reset(self) -> dict:
-        """Put the scene back to its starting state."""
-        # The world's own reset sends arms home and props back to their spawn poses.
-        await self.world.do_command({"command": "reset"})
+        self.scene = MachineScene(
+            dependencies[World.get_resource_name(names[0])],
+            dependencies[Camera.get_resource_name(names[1])],
+        )
+        self.backend = attrs["backend"]
+        self.lighting = attrs.get("lighting", "default")
+        self.selected = "go"
+        self.ready = False
+        self.frames = {}
         self.last_result = None
-        # TODO: anything else your scene needs before a run.
-        return {"reset": True}
 
-    async def run_task(self) -> dict:
-        """Your task: drive the robot once, then decide whether it passed.
-
-        Return {"passed": bool, "summary": "<one line>", "metrics": {...}}.
-        `run` adds the run time to metrics, so you don't need to time it.
-        As shipped it moves nothing.
-        """
-        # TODO: drive the robot, then measure the result.
-        return {"passed": False, "summary": "TODO: write your task in run_task", "metrics": {}}
-
-    async def run(self) -> dict:
-        """Run the task once, time it, and keep the result for `status`."""
-        start = time.monotonic()
-        try:
-            result = await self.run_task()
-        except Exception as e:
-            LOGGER.exception("run_task failed")
-            result = {"passed": False, "summary": f"run_task raised {type(e).__name__}: {e}", "metrics": {}}
-        result.setdefault("metrics", {})["run_time_s"] = round(time.monotonic() - start, 2)
-        self.last_result = result
-        return result
-
-    async def status(self) -> dict:
-        """The result of the last run."""
-        return self.last_result or {"passed": None, "summary": "no run yet", "metrics": {}}
-
-    async def do_command(
-        self,
-        command: Mapping[str, ValueTypes],
-        *,
-        timeout: Optional[float] = None,
-        **kwargs,
-    ) -> Mapping[str, ValueTypes]:
-        cmd = command.get("command")
-        if cmd == "reset":
-            return await self.reset()
-        if cmd == "run":
-            return await self.run()
-        if cmd == "status":
-            return await self.status()
-        raise ValueError(f"Unknown command {cmd!r}. Use reset, run or status.")
+    async def do_command(self, command, *, timeout=None, **kwargs):
+        async with self.lock:
+            action = command.get("command")
+            if action == "status":
+                return self.last_result or {"passed": None, "summary": "No run since reset.", "metrics": {}}
+            if action == "evidence":
+                phase = command.get("phase", "site")
+                if not self.last_result or command.get("run_id") != self.last_result["run_id"]:
+                    raise ValueError("Evidence requires the matching most recent run_id")
+                if phase not in self.frames:
+                    raise ValueError("No recorded image for that phase")
+                return {"run_id": self.last_result["run_id"], "phase": phase, "mime_type": "image/jpeg",
+                        "data": base64.b64encode(self.frames[phase]).decode("ascii")}
+            if action not in ("reset", "run"):
+                raise ValueError("Use reset, run, status or evidence")
+            case = command.get("case", "go" if action == "reset" else self.selected)
+            if case not in CASES:
+                raise ValueError(f"Unknown case. Choose one of {', '.join(CASES)}")
+            must_reset = action == "reset" or case != self.selected or not self.ready
+            self.ready = False
+            self.last_result = None
+            self.frames = {}
+            if must_reset:
+                reset_metrics = await reset_scene(self.scene, case)
+            self.selected = case
+            if action == "reset":
+                self.ready = True
+                return {"reset": True, "metrics": reset_metrics}
+            run_id = uuid4().hex
+            try:
+                result = await run_mission(self.scene, case, on_frame=self.frames.__setitem__)
+            except Exception as exc:
+                result = {"passed": False, "summary": f"Scene I/O failed ({type(exc).__name__}): {exc}",
+                          "metrics": {}, "case": case, "infrastructure_error": True}
+            result.update(run_id=run_id, backend=self.backend, lighting=self.lighting)
+            self.last_result = result
+            return result
