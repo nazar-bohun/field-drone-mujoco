@@ -1,0 +1,55 @@
+{
+  "machine": "field-drone-mujoco",
+  "verified_utc": "2026-12-11T17:01:22.961179+00:00",
+  "source": "Named machine RobotClient RPC",
+  "module_source": "compiled_local_executable",
+  "registry_deployed": false,
+  "source_revision": "051e5d19f14ff045f264f60572c96ae827c808cb",
+  "binary_sha256": "d6fec6f2b77defbc588afd0b557415c0efff6187413aa56caec580f311f906c7",
+  "simulator_module": "viam-labs:mujoco-sim 0.25.0",
+  "reset_confirmed": true,
+  "status_matches_run": true,
+  "case": "go",
+  "lighting": "default",
+  "backend": "mujoco",
+  "decision": "GO",
+  "passed": true,
+  "metrics": {
+    "reserve_wh": 10.0,
+    "battery_wh": 0.0,
+    "elapsed_s": 0.9142482090101112,
+    "initial_wh": 40.0,
+    "temperature_c": 18.5,
+    "clock_h": 1.2000000000000002,
+    "cell_wh": 10.0,
+    "samples": 1.0,
+    "home_error_m": 4.372008969744163e-06,
+    "site_error_m": 4.372008969724509e-06,
+    "marker_pixels": 639.0
+  },
+  "checks": {
+    "sample_recorded": true,
+    "decision_matches_budget": true,
+    "trip_energy_accounted": true,
+    "started_at_home": true,
+    "home_camera_readable": true,
+    "site_pose_verified": true,
+    "ended_at_home": true,
+    "gauge_seen": true,
+    "reserve_met": true
+  },
+  "run_id": "d1b6453c30344904acaf0721f9473e6f",
+  "evidence": {
+    "site_sha256": "e338fd4889bfcfab22edc683a3540ee87967f93deb1ff8297caf49b3575d0b37",
+    "home_sha256": "9b42119dbf83df48ccf36a08cba6212f33be2e5e652556b6b6129a631c4eafcf"
+  },
+  "home_overview": {
+    "source": "scene-cam GetImages after status",
+    "size_px": [
+      640,
+      480
+    ],
+    "sha256": "9b42119dbf83df48ccf36a08cba6212f33be2e5e652556b6b6129a631c4eafcf",
+    "file": "judge-home.jpg"
+  }
+}

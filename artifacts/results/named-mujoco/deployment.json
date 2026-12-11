@@ -1,0 +1,48 @@
+{
+  "machine": "field-drone-mujoco",
+  "source": "Viam App GetRobotPart and named machine RobotClient RPC",
+  "module_source": "compiled_local_executable",
+  "registry_deployed": false,
+  "simulator_module": "viam-labs:mujoco-sim 0.25.0",
+  "source_revision": "051e5d19f14ff045f264f60572c96ae827c808cb",
+  "default_restored_utc": "2026-12-11T17:00:09.072813+00:00",
+  "preserved_original_fragments": 1,
+  "reset_case": "go",
+  "verified_lighting": "default",
+  "resource_check_utc": "2026-12-11T17:00:36.571036+00:00",
+  "resources": [
+    {
+      "name": "builtin",
+      "type": "service",
+      "subtype": "motion"
+    },
+    {
+      "name": "keep-sim-running",
+      "type": "component",
+      "subtype": "arm"
+    },
+    {
+      "name": "scene-cam",
+      "type": "component",
+      "subtype": "camera"
+    },
+    {
+      "name": "sim-world",
+      "type": "component",
+      "subtype": "generic"
+    },
+    {
+      "name": "simjam-test",
+      "type": "service",
+      "subtype": "generic"
+    }
+  ],
+  "camera": {
+    "file": "restored-default.jpg",
+    "size_px": [
+      640,
+      480
+    ],
+    "sha256": "9b42119dbf83df48ccf36a08cba6212f33be2e5e652556b6b6129a631c4eafcf"
+  }
+}

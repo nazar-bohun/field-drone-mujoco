@@ -10,6 +10,14 @@ Can a drone leave its home pad, collect a reading at a stream and get back with 
 2. Open the generic service **simjam-test** and expand **DoCommand**. In the JSON box, execute `{"command":"reset"}`, then `{"command":"run"}`. If the control view has no service card, use **CONFIGURE → simjam-test → Test → DoCommand**.
 3. Expect `passed: true`, one sample and 10 Wh remaining. The module reads the drone pose before and after capturing the gauge. Both positions must be within 5 cm of the sampling site. It independently verifies the final home pose and energy reserve. Execute `{"command":"status"}` to retrieve that same result.
 
+**Verified on the event machine, December 11.** The Apple Silicon Mac ran Viam’s MuJoCo adapter 0.25.0 and the locally compiled team module from `051e5d1`. All 12 normal-light runs gave the expected verdicts, including the two intentional failure cases. All three low-angle GO runs collected a sample and returned with 10 Wh. The gauge produced 639 detected pixels in normal light and 342 under the shadow. The seven-day model returned 168 recording hours with 416 Wh at the site and 160 hours with 400 Wh. [Normal-light results](artifacts/results/named-mujoco/default/report.json) · [Shadow results](artifacts/results/named-mujoco/shadow/report.json) · [Seven-day results](artifacts/results/named-mujoco/default/week.json)
+
+| Event camera at the sampling site | Same camera under low-angle light |
+|---|---|
+| ![Drone beside the gauge in normal light](artifacts/results/named-mujoco/default/go-1-site.jpg) | ![Drone beside the gauge under the shadow](artifacts/results/named-mujoco/shadow/go-1-site.jpg) |
+
+After restoring normal light, the final `reset`, `run` and `status` check returned PASS, one sample and 10 Wh. The subsequent direct `scene-cam` capture showed the drone home and matched the scored home frame byte for byte. [Judge run](artifacts/results/named-mujoco/judge-ready.json) · [Home camera](artifacts/results/named-mujoco/judge-home.jpg)
+
 To try another case, execute `{"command":"reset","case":"hidden"}` with the case name below, then execute `{"command":"run"}`. The energy model charges 10 Wh each for outbound transfer, the sampling attempt and return.
 
 | Reset case | Starting budget | Expected decision | Samples | Final energy | Verdict |
@@ -67,7 +75,7 @@ python tools/compare.py --mujoco artifacts/results/live/mujoco-default \
   --output artifacts/results/live/comparison.md
 ```
 
-**Verified Viam integration on the Mac.** An isolated local `viam-server` 1.19.0 loaded the compiled team module and Viam’s official MuJoCo adapter at source revision `f477cc94`, running MuJoCo 4.0.0. All 15 gRPC trials returned the expected outcomes, including three forced-reserve failures and three hidden-marker failures. The service captured 27 JPEGs. A successful sample left 10 Wh and showed 639 marker pixels in normal light and 342 in the shadow. The named event machine connected to Viam separately. Its registry deployment and the hosted Isaac comparison are still pending in this snapshot. [Normal-light receipts](artifacts/results/loopback-mujoco/default/report.json) · [Shadow receipts](artifacts/results/loopback-mujoco/shadow/report.json) · [Viam camera frame at the site](artifacts/results/loopback-mujoco/default/go-1-site.jpg)
+**Local integration rehearsal.** Before deployment, an isolated `viam-server` 1.19.0 loaded the compiled team module and Viam’s MuJoCo adapter at source revision `f477cc94`, running MuJoCo 4.0.0. All 15 gRPC trials returned their expected outcomes. The event-machine results above used the registry simulator and a local team executable. Publishing the team module to the Viam registry and running the hosted Isaac comparison are pending. [Local normal-light results](artifacts/results/loopback-mujoco/default/report.json) · [Local shadow results](artifacts/results/loopback-mujoco/shadow/report.json)
 
 **Release owner.** Install the Viam CLI and run `viam login` with the account in the Hackathons organization. Register this module once using `viam module create --name field-drone-mujoco --public-namespace hackathons`. From the repository root run `viam module update`, then `viam module build start --version 0.0.1 --from-source --wait` for the first published version. Increment the version for subsequent releases. The manifest builds for Linux AMD64 and Apple Silicon. Install the same successful team release on both machines. If a service is unavailable, inspect machine LOGS for the simulator or mission module startup error. The trial runner reports camera and network errors separately from expected mission failures.
 
