@@ -253,6 +253,11 @@
       "executable_path": "/ABSOLUTE/PATH/TO/h2-drone/run.sh",
       "name": "hackathons_h2-drone",
       "type": "local"
+    },
+    {
+      "executable_path": "/ABSOLUTE/PATH/TO/h2-drone/visuals/run.sh",
+      "name": "hackathons_scene-visuals",
+      "type": "local"
     }
   ],
   "services": [
@@ -268,6 +273,16 @@
       },
       "model": "hackathons:h2-drone:simjam-test",
       "name": "simjam-test"
+    },
+    {
+      "api": "rdk:service:world_state_store",
+      "attributes": {
+        "drone_prop": "drone",
+        "test_service": "simjam-test",
+        "world": "sim-world"
+      },
+      "model": "hackathons:h2-drone:scene-visuals",
+      "name": "scene-visuals"
     }
   ]
 }

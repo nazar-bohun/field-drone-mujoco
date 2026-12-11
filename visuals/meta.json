@@ -1,0 +1,8 @@
+{
+  "module_id": "hackathons:scene-visuals",
+  "visibility": "public",
+  "url": "https://github.com/nazar-bohun/field-drone-mujoco",
+  "description": "Displays the HydroDrone flight and sampling site in Viam's 3D SCENE.",
+  "models": [{"api": "rdk:service:world_state_store", "model": "hackathons:h2-drone:scene-visuals"}],
+  "entrypoint": "run.sh"
+}
