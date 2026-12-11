@@ -1,6 +1,7 @@
 """Build ready-to-paste Viam configs from a shared, metre-based scene."""
 
 import json
+import math
 from pathlib import Path
 
 DEST = Path(__file__).resolve().parent
@@ -16,6 +17,12 @@ def box(name, position, dimensions, color, fixed=True):
 def build(engine, lighting):
     family = f"viam-labs:{engine}-sim"
     model = lambda kind: f"{family}:{kind}"
+    width, height = 640, 480
+    fov_degrees = 42
+    if engine == "isaac":
+        # MuJoCo takes the vertical angle; Isaac applies its horizontal aperture.
+        half_vertical = math.radians(fov_degrees) / 2
+        fov_degrees = math.degrees(2 * math.atan(width / height * math.tan(half_vertical)))
     props = [
         box("home-pad", [0, 0, .005], [.27, .25, .01], [.10, .48, .31]),
         box("observation-pad", [.6, 0, .005], [.27, .25, .01], [.10, .31, .52]),
@@ -47,7 +54,7 @@ def build(engine, lighting):
             {"name": "scene-cam", "api": "rdk:component:camera", "model": model("camera"),
              "frame": {"parent": "world", "translation": {"x": 300, "y": -1030, "z": 740}},
              "attributes": {"world": "sim-world", "target": [.30, .10, .045],
-                            "width": 640, "height": 480, "fov_deg": 42}},
+                            "width": width, "height": height, "fov_deg": fov_degrees}},
         ],
         "services": [
             {"name": "simjam-test", "api": "rdk:service:generic",
