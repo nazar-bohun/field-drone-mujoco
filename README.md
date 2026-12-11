@@ -20,6 +20,8 @@ Paste one command at a time into **DoCommand**. Each run starts fresh. Hydrogen 
 | `{"command":"run","h2_g":1.3,"wind":8,"planner":"naive"}` | **FAIL · GO.** Lands with 0.125 g, below the 0.30 g reserve. |
 | `{"command":"run","h2_g":1.3,"wind":8}` | **PASS · HOLD.** The wind-aware planner needs 3.55 g for the same conditions. |
 | `{"command":"run","h2_g":1.3,"wind":8,"planner":"naive","seed":2}` | **FAIL · GO.** A different gust pattern empties the tank at 127.8 simulated seconds. The battery gets the drone home. |
+| `{"command":"run","h2_g":4,"wind":8,"fc_fault_at_s":5}` | **FAIL · GO.** The fuel cell dies 5 s into the flight. The battery runs flat in the headwind and the drone crashes short of the pad. |
+| `{"command":"run","h2_g":4,"wind":8,"fc_fault_at_s":60}` | **PASS · GO.** The fuel cell dies while sampling. The battery has enough left to bring it home (36% minimum charge). |
 
 ## How it works
 
@@ -41,7 +43,7 @@ python -m pytest -q
 python src/models/h2sim.py
 ```
 
-This checkout adds an optional fuel-cell shutdown. The live judge machine runs the earlier version. To compare the faults locally, hold the fuel, wind, planner and gust seed fixed and change only the shutdown time.
+This checkout adds an optional fuel-cell shutdown, and the live judge machine runs it too. To compare the faults locally, hold the fuel, wind, planner and gust seed fixed and change only the shutdown time.
 
 ```sh
 python src/models/h2sim.py --h2 4 --wind 8 --planner safe --seed 2 --fc-fault-at-s 6
