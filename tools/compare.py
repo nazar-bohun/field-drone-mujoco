@@ -6,8 +6,9 @@ import json
 import os
 from pathlib import Path
 from statistics import median
+from urllib.parse import quote
 
-from viam_trials import EXPECTED, matches_trial
+from viam_trials import EXPECTED, check_week, matches_trial
 
 
 def load_report(path, engine, lighting):
@@ -48,8 +49,66 @@ def values(group, get):
     return ", ".join(str(value) for value in sorted({get(t["result"]) for t in group}))
 
 
+def read_week(report, folder):
+    file = folder / "week.json"
+    if "week_file" not in report:
+        if file.exists():
+            raise ValueError(f"{file}: unreferenced week receipt; check the baseline run")
+        return None
+    if report["week_file"] != "week.json" or not file.is_file():
+        raise ValueError(f"{folder}: declared week receipt must be an available sibling week.json")
+    receipt = json.loads(file.read_text(encoding="utf-8"))
+    for key in ("source", "machine", "host", "module_version", "engine_version"):
+        if not report.get(key) or receipt.get(key) != report[key]:
+            raise ValueError(f"{file}: week receipt {key} differs from baseline")
+    result = receipt["result"]
+    checks = check_week(result, report["engine"])
+    if receipt.get("checks") != checks or not all(checks.values()):
+        raise ValueError(f"{file}: week receipt failed recomputed checks")
+    return result
+
+
+def week_table(reports):
+    weeks = [read_week(report, folder) for report, _, folder in reports]
+    lines = ["## Seven-day energy model", ""]
+    missing = [report["engine"] for (report, _, _), week in zip(reports, weeks) if week is None]
+    if missing:
+        return lines + ["The baseline for " + " and ".join(missing) +
+                        " has no seven-day receipt. A cross-engine energy comparison is pending.", ""]
+    for key in ("sunless_checkpoints", "equal_mass_comparison"):
+        if weeks[0][key] != weeks[1][key]:
+            raise ValueError(f"Week inputs or outputs differ between hosts for {key}")
+    lines += ["Recording hours under zero sunlight, from each host’s verified week receipt.", "",
+              "| Scenario | MuJoCo (h) | Isaac (h) |", "|---|---:|---:|"]
+    for wh in ("416", "400"):
+        a, b = (w["sunless_checkpoints"][wh]["recording_hours"] for w in weeks)
+        lines.append(f"| {wh} Wh at site | {a:g} | {b:g} |")
+    for design, title in (("battery", "Battery only"), ("hybrid", "Hydrogen hybrid")):
+        a, b = (w["equal_mass_comparison"][design]["week"]["recording_hours"] for w in weeks)
+        lines.append(f"| {title}, 2 kg power system | {a:g} | {b:g} |")
+    return lines + [""]
+
+
+def camera_pair(reports, output):
+    frames, captions = [], []
+    for report, groups, folder in reports:
+        runs = sorted(groups["go"], key=lambda item: item["repeat"])
+        # Favor a credited sample. Keep a missed detection visible when every trial fails.
+        selected = next((t for t in runs if t["result"]["passed"]), runs[0])
+        result = selected["result"]
+        path = quote(os.path.relpath(folder / selected["frames"]["site"], output.parent))
+        name = report["engine"]
+        frames.append(f"![{name} GO site camera]({path})")
+        verdict = "PASS" if result["passed"] else "FAIL"
+        captions.append(f"Repeat {selected['repeat']}, {verdict}, "
+                        f"{result['metrics']['marker_pixels']:g} marker pixels")
+    return ["| MuJoCo site camera | Isaac site camera |", "|---|---|",
+            "| " + " | ".join(frames) + " |", "| " + " | ".join(captions) + " |", ""]
+
+
 def comparison(args):
     lines = ["# Field drone simulator comparison", ""]
+    baseline = None
     test_ok = True
     for lighting in ("default", "shadow"):
         inputs = (args.mujoco, args.isaac) if lighting == "default" else (args.mujoco_shadow, args.isaac_shadow)
@@ -61,11 +120,21 @@ def comparison(args):
             raise ValueError("The two simulator reports must identify separate machines")
         if reports[0][0]["module_version"] != reports[1][0]["module_version"]:
             raise ValueError("The two simulator reports must use the same mission module version")
+        if lighting == "default":
+            baseline = reports
+        else:
+            for (normal, _, _), (shadow, _, _) in zip(baseline, reports):
+                for field in ("machine", "host", "engine_version", "module_version"):
+                    if normal[field] != shadow[field]:
+                        raise ValueError(f"{shadow['engine']} shadow report differs from baseline for {field}")
         lines += ["## " + ("Default lighting" if lighting == "default" else "Low-angle lighting"), ""]
         for report, _, _ in reports:
             lines.append(f"- {report['engine']} on {report['host']}, simulator {report['engine_version']}, "
                          f"module {report['module_version']}, started {report['started_utc']}.")
-        lines += ["", "| Case | Engine | Met test | Decision | Samples | Reserve (Wh) | Max landing error (cm) "
+        lines += ["", *camera_pair(reports, args.output),
+                  "Landing error is the largest measured distance from a target pad across repeats. "
+                  "A GO trial includes the sampling and home pads. A HOLD trial measures the home pad.", "",
+                  "| Case | Engine | Met test | Decision | Samples | Reserve (Wh) | Max pad error (cm) "
                   "| Median run (s) | Marker pixels | Captured frame |",
                   "|---|---|---:|---|---:|---:|---:|---:|---:|---|"]
         differences = []
@@ -78,7 +147,8 @@ def comparison(args):
                 read = lambda key: values(group, lambda result: result["metrics"][key])
                 phase = "home" if case == "hold" else "site"
                 relative = os.path.relpath(folder / group[0]["frames"][phase], args.output.parent)
-                landing = 100 * max(t["result"]["metrics"]["home_error_m"] for t in group)
+                landing = 100 * max(max(t["result"]["metrics"]["home_error_m"],
+                                        t["result"]["metrics"].get("site_error_m", 0)) for t in group)
                 elapsed = median(t["result"]["metrics"]["elapsed_s"] for t in group)
                 decisions = values(group, lambda result: result["decision"])
                 lines.append(f"| {case} | {report['engine']} | {successes}/{len(group)} | {decisions} | {read('samples')} "
@@ -90,6 +160,7 @@ def comparison(args):
                 differences.append(case)
         lines += ["", ("Observed outcomes differed across engines or repeats for " + ", ".join(differences) + "."
                       if differences else "Both engines repeated the same decisions, sample counts, reserves and verdicts."), ""]
+    lines.extend(week_table(baseline))
     lines.append("Run times include camera and service I/O on the named hosts. The energy model uses illustrative costs.")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text("\n".join(lines) + "\n", encoding="utf-8")
