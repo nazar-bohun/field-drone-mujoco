@@ -222,6 +222,15 @@
           "x": 300,
           "y": -1030,
           "z": 740
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0,
+            "y": 0.852,
+            "z": -0.524,
+            "th": 0
+          }
         }
       },
       "model": "viam-labs:mujoco-sim:camera",
