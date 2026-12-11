@@ -46,6 +46,27 @@ def write_json(path, value):
     temporary.replace(path)
 
 
+def check_week(result, engine):
+    """Check the host result against the physical budgets stated in the README."""
+    checkpoints = result.get("sunless_checkpoints", {})
+    equal_mass = result.get("equal_mass_comparison", {})
+    checks = {"expected_backend": result.get("backend") == engine,
+              "default_lighting": result.get("lighting") == "default"}
+    for wh, hours in (("416", 168), ("400", 160)):
+        week = checkpoints.get(wh, {})
+        checks[wh + "_wh_checkpoint"] = (
+            week.get("recording_hours") == hours and week.get("missed_hours") == 168 - hours
+            and week.get("final_wh") == 20 and week.get("returned_with_reserve") is True)
+    for design, hours in (("battery", 160), ("hybrid", 168)):
+        system = equal_mass.get(design, {})
+        week = system.get("week", {})
+        checks[design + "_at_equal_mass"] = (
+            system.get("total_power_system_kg") == 2 and week.get("recording_hours") == hours
+            and week.get("returned_with_reserve") is True)
+    checks["hybrid_adds_eight_hours"] = equal_mass.get("extra_observation_hours") == 8
+    return checks
+
+
 async def cli_call(binary, part, command):
     process = await asyncio.create_subprocess_exec(
         binary, "machines", "part", "run", "--part=" + part, "--component=simjam-test",
@@ -73,6 +94,20 @@ async def collect(args, call, machine):
         "trials": [], "complete": False,
     }
     write_json(folder / "report.json", report)
+    if args.lighting == "default":
+        week = await call({"command": "week"})
+        checks = check_week(week, args.engine)
+        write_json(folder / "week.json", {
+            "source": report["source"], "machine": machine, "host": args.host,
+            "module_version": args.module_version, "engine_version": args.engine_version,
+            "received_utc": datetime.now(timezone.utc).isoformat(),
+            "result": week, "checks": checks,
+        })
+        if not all(checks.values()):
+            failed = ", ".join(key for key, ok in checks.items() if not ok)
+            raise RuntimeError(f"Seven-day model verification failed: {failed}. See week.json.")
+        report["week_file"] = "week.json"
+        write_json(folder / "report.json", report)
     cases = ["go"] if args.lighting == "shadow" else list(EXPECTED)
     for case in cases:
         for repeat in range(1, args.repeats + 1):

@@ -4,6 +4,8 @@ Can a drone leave its home pad, collect a reading at a stream and get back with 
 
 ## Run the judged test
 
+[Watch the 42-second replay of the scored Viam camera frames](artifacts/hydrodrone-demo.mp4). It shows the four acceptance cases and the low-angle lighting test on the local Mac.
+
 1. Open **Hackathons → Sim Jam → field-drone-mujoco**. The machine must be **Live**. Open **CONTROL → scene-cam** to see the green home pad and blue sampling pad. [Judged MuJoCo machine](https://app.viam.com/machine/52cbdd6f-a3e3-4afb-bc62-3d3ca74fb567)
 2. Open the generic service **simjam-test** and expand **DoCommand**. In the JSON box, execute `{"command":"reset"}`, then `{"command":"run"}`. If the control view has no service card, use **CONFIGURE → simjam-test → Test → DoCommand**.
 3. Expect `passed: true`, one sample and 10 Wh remaining. The module reads the drone pose before and after capturing the gauge. Both positions must be within 5 cm of the sampling site. It independently verifies the final home pose and energy reserve. Execute `{"command":"status"}` to retrieve that same result.
@@ -70,6 +72,8 @@ python tools/compare.py --mujoco artifacts/results/live/mujoco-default \
 To inspect the machine with Codex, add Viam’s OAuth connection with `codex mcp add viam --url https://app.viam.com/mcp`. Sign in with your event account and use `codex mcp login viam` if prompted to authenticate separately. Ask Codex to find your selected part, show `scene-cam` with `GetImages` and inspect the latest `simjam-test` status. [Viam MCP](https://docs.viam.com/reference/mcp/) · [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 
 ## What hydrogen buys in this model
+
+On either configured machine, execute `{"command":"week"}` in **simjam-test → DoCommand** to retrieve the modeled energy budgets, mass assumptions and recording hours. The previous mission result and its camera frames remain available. New default-light trial collections save the host reply and independent checks in `week.json` beside `report.json`. Earlier reports contain mission evidence only.
 
 The week starts at the field site. A 2 W recorder needs 336 Wh for 168 hours. A 60 Wh return leg and a 20 Wh post-return reserve bring the zero-sun requirement to **416 Wh at the site**. With 400 Wh, the controller records for **160 hours**, then returns. It checks both source power limits before spending another hour at the site.
 

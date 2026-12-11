@@ -14,6 +14,7 @@ from viam.resource.easy_resource import EasyResource
 from viam.services.generic import Generic
 from viam.utils import struct_to_dict
 
+from src.energy import compare_equal_mass, week_checkpoints
 from src.mission import CASES, HOME, reset_scene, run_mission
 
 
@@ -110,6 +111,10 @@ class SimJamTest(Generic, EasyResource):
     async def do_command(self, command, *, timeout=None, **kwargs):
         async with self.lock:
             action = command.get("command")
+            if action == "week":
+                return {"backend": self.backend, "lighting": self.lighting,
+                        "sunless_checkpoints": week_checkpoints(),
+                        "equal_mass_comparison": compare_equal_mass()}
             if action == "status":
                 return self.last_result or {"passed": None, "summary": "No run since reset.", "metrics": {}}
             if action == "evidence":
@@ -121,7 +126,7 @@ class SimJamTest(Generic, EasyResource):
                 return {"run_id": self.last_result["run_id"], "phase": phase, "mime_type": "image/jpeg",
                         "data": base64.b64encode(self.frames[phase]).decode("ascii")}
             if action not in ("reset", "run"):
-                raise ValueError("Use reset, run, status or evidence")
+                raise ValueError("Use reset, run, status, evidence or week")
             case = command.get("case", "go" if action == "reset" else self.selected)
             if case not in CASES:
                 raise ValueError(f"Unknown case. Choose one of {', '.join(CASES)}")

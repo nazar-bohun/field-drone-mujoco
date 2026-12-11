@@ -3,6 +3,7 @@
 import base64
 import hashlib
 from io import BytesIO
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -86,6 +87,57 @@ class ServiceContract(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(result["passed"])
         self.assertTrue(result["infrastructure_error"])
 
+    async def test_week_preserves_current_run_and_its_camera_evidence(self):
+        for backend in ("mujoco", "isaac"):
+            self.service.backend = backend
+            await self.service.do_command({"command": "reset", "case": "go"})
+            idle = await self.service.do_command({"command": "status"})
+            await self.service.do_command({"command": "week"})
+            self.assertTrue(self.service.ready)
+            self.assertEqual(await self.service.do_command({"command": "status"}), idle)
+            result = await self.service.do_command({"command": "run"})
+            request = {"command": "evidence", "phase": "site", "run_id": result["run_id"]}
+            before = await self.service.do_command(request)
+            week = struct_to_dict(dict_to_struct(await self.service.do_command({"command": "week"})))
+            self.assertEqual(week["backend"], backend)
+            cp = week["sunless_checkpoints"]
+            self.assertEqual((cp["416"]["recording_hours"], cp["400"]["recording_hours"]), (168, 160))
+            model = week["equal_mass_comparison"]
+            self.assertEqual((model["battery"]["week"]["recording_hours"],
+                              model["hybrid"]["week"]["recording_hours"]), (160, 168))
+            self.assertEqual(await self.service.do_command(request), before)
+            self.assertEqual(await self.service.do_command({"command": "status"}), result)
+
+    async def test_collector_reports_incorrect_week_without_completing(self):
+        async def bad_week(command):
+            self.assertEqual(command, {"command": "week"})
+            answer = await self.service.do_command(command)
+            answer["sunless_checkpoints"]["416"]["recording_hours"] = 167
+            return answer
+
+        with TemporaryDirectory() as temp:
+            folder = Path(temp) / "baseline"
+            args = SimpleNamespace(engine="mujoco", output=folder, repeats=1, lighting="default",
+                                   host="fixture", engine_version="fixture", module_version="fixture")
+            with self.assertRaisesRegex(RuntimeError, "416_wh_checkpoint"):
+                await collect(args, bad_week, "fixture")
+            self.assertFalse(json.loads((folder / "report.json").read_text())["complete"])
+            self.assertFalse(json.loads((folder / "week.json").read_text())["checks"]["416_wh_checkpoint"])
+
+    async def test_shadow_run_collects_only_camera_trials(self):
+        self.service.lighting = "shadow"
+        commands = []
+        async def call(command):
+            commands.append(command["command"])
+            return await self.service.do_command(command)
+        with TemporaryDirectory() as temp:
+            folder = Path(temp) / "shadow"
+            args = SimpleNamespace(engine="mujoco", output=folder, repeats=1, lighting="shadow",
+                                   host="fixture", engine_version="fixture", module_version="fixture")
+            self.assertTrue(await collect(args, call, "fixture"))
+            self.assertNotIn("week", commands)
+            self.assertFalse((folder / "week.json").exists())
+
     async def test_repeat_runner_evidence_and_comparison(self):
         # Both endpoints below are explicit in-process test doubles.
         with TemporaryDirectory() as temp:
@@ -96,10 +148,21 @@ class ServiceContract(unittest.IsolatedAsyncioTestCase):
                                        lighting="default", host="test fixture", engine_version="fixture",
                                        module_version="fixture")
                 self.assertTrue(await collect(args, self.service.do_command, "fixture-" + engine))
+                week = json.loads((args.output / "week.json").read_text())
+                self.assertTrue(all(week["checks"].values()))
+                self.assertEqual(week["result"]["backend"], engine)
+                self.assertEqual(week["result"]["equal_mass_comparison"]["extra_observation_hours"], 8)
             command = [sys.executable, "tools/compare.py", "--mujoco", str(root / "mujoco"),
                        "--isaac", str(root / "isaac"), "--output", str(root / "report.md")]
             subprocess.run(command, check=True, capture_output=True)
             self.assertIn("3/3", (root / "report.md").read_text())
+            # Previously recorded baselines have no reference to a week receipt.
+            old_file = root / "mujoco" / "report.json"
+            old_report = json.loads(old_file.read_text())
+            del old_report["week_file"]
+            old_file.write_text(json.dumps(old_report))
+            (old_file.parent / "week.json").unlink()
+            subprocess.run(command, check=True, capture_output=True)
             (root / "mujoco" / "go-1-site.jpg").write_bytes(b"corrupted")
             broken = subprocess.run(command, capture_output=True)
             self.assertNotEqual(broken.returncode, 0)
