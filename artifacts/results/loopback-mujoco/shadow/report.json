@@ -1,0 +1,289 @@
+{
+  "source": "viam_live",
+  "engine": "mujoco",
+  "lighting": "shadow",
+  "host": "Apple Silicon Mac; isolated viam-server v1.19.0, loopback only",
+  "engine_version": "MuJoCo 4.0.0",
+  "module_version": "local-build:199ac0e0fcf9995e4b7b22c80806532353093f336a80df583f101f8a6b0b3c16",
+  "machine": "127.0.0.1:61913",
+  "started_utc": "2026-12-11T16:28:50.498696+00:00",
+  "trials": [
+    {
+      "case": "go",
+      "repeat": 1,
+      "reset": {
+        "metrics": {
+          "home_error_m": 4.37200896972339e-06,
+          "samples": 0.0,
+          "case": "go",
+          "clock_h": 0.0,
+          "reserve_wh": 40.0,
+          "cell_wh": 30.0,
+          "battery_wh": 10.0
+        },
+        "reset": true
+      },
+      "result": {
+        "decision": "GO",
+        "observations": {
+          "samples": 1.0,
+          "marker": {
+            "visible": true,
+            "reason": "detected",
+            "pixels": 342.0
+          },
+          "home_pose": [
+            -7.311943467369627e-13,
+            -5.14058850209498e-13,
+            0.044995627991030275
+          ],
+          "home_camera_readable": true,
+          "site_poses": [
+            [
+              0.6000000000002657,
+              -6.856705342395132e-13,
+              0.044995627991030254
+            ],
+            [
+              0.6000000000028243,
+              -2.4922534688776045e-12,
+              0.04499562799103027
+            ]
+          ],
+          "initial_pose": [
+            -3.8282965741931466e-13,
+            1.0136622116685425e-12,
+            0.044995627991030275
+          ]
+        },
+        "summary": "GO, 1 sample(s), 10 Wh remaining.",
+        "evidence": {
+          "site_sha256": "faa172017960c5cd18544584a973dd0368f2b8e941fb19c42e06537baf5de28d",
+          "home_sha256": "17c7e1d31fd4842e2aa9a479df2e490ff04eab0312462cc8e670c09be87e1877"
+        },
+        "backend": "mujoco",
+        "metrics": {
+          "elapsed_s": 0.9663644999964163,
+          "battery_wh": 0.0,
+          "samples": 1.0,
+          "marker_pixels": 342.0,
+          "site_error_m": 4.372008969744163e-06,
+          "home_error_m": 4.372008969723376e-06,
+          "clock_h": 1.2000000000000002,
+          "temperature_c": 18.5,
+          "initial_wh": 40.0,
+          "cell_wh": 10.0,
+          "reserve_wh": 10.0
+        },
+        "lighting": "shadow",
+        "checks": {
+          "ended_at_home": true,
+          "site_pose_verified": true,
+          "trip_energy_accounted": true,
+          "reserve_met": true,
+          "decision_matches_budget": true,
+          "gauge_seen": true,
+          "home_camera_readable": true,
+          "started_at_home": true,
+          "sample_recorded": true
+        },
+        "passed": true,
+        "run_id": "6fb37f091e0e4e9294168d4a5e666b85",
+        "case": "go"
+      },
+      "frames": {
+        "site": "go-1-site.jpg",
+        "home": "go-1-home.jpg"
+      },
+      "matches_test": true
+    },
+    {
+      "case": "go",
+      "repeat": 2,
+      "reset": {
+        "metrics": {
+          "home_error_m": 4.372008969702541e-06,
+          "clock_h": 0.0,
+          "case": "go",
+          "battery_wh": 10.0,
+          "reserve_wh": 40.0,
+          "cell_wh": 30.0,
+          "samples": 0.0
+        },
+        "reset": true
+      },
+      "result": {
+        "decision": "GO",
+        "observations": {
+          "samples": 1.0,
+          "marker": {
+            "visible": true,
+            "pixels": 342.0,
+            "reason": "detected"
+          },
+          "home_pose": [
+            -9.801608366610814e-13,
+            6.543845207374056e-13,
+            0.04499562799103032
+          ],
+          "home_camera_readable": true,
+          "site_poses": [
+            [
+              0.6000000000002615,
+              -6.410760661212931e-13,
+              0.044995627991030275
+            ],
+            [
+              0.6000000000020691,
+              -2.154597285863868e-12,
+              0.04499562799103027
+            ]
+          ],
+          "initial_pose": [
+            -9.324308686275988e-14,
+            9.76152554899023e-13,
+            0.044995627991030185
+          ]
+        },
+        "summary": "GO, 1 sample(s), 10 Wh remaining.",
+        "evidence": {
+          "site_sha256": "faa172017960c5cd18544584a973dd0368f2b8e941fb19c42e06537baf5de28d",
+          "home_sha256": "17c7e1d31fd4842e2aa9a479df2e490ff04eab0312462cc8e670c09be87e1877"
+        },
+        "backend": "mujoco",
+        "metrics": {
+          "elapsed_s": 0.8984770419774577,
+          "battery_wh": 0.0,
+          "samples": 1.0,
+          "marker_pixels": 342.0,
+          "site_error_m": 4.372008969731244e-06,
+          "home_error_m": 4.37200896968181e-06,
+          "clock_h": 1.2000000000000002,
+          "temperature_c": 18.5,
+          "initial_wh": 40.0,
+          "cell_wh": 10.0,
+          "reserve_wh": 10.0
+        },
+        "lighting": "shadow",
+        "checks": {
+          "site_pose_verified": true,
+          "ended_at_home": true,
+          "trip_energy_accounted": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "gauge_seen": true,
+          "decision_matches_budget": true,
+          "started_at_home": true,
+          "sample_recorded": true
+        },
+        "passed": true,
+        "run_id": "4ba3df8c4467471c8692aecb6a755f61",
+        "case": "go"
+      },
+      "frames": {
+        "site": "go-2-site.jpg",
+        "home": "go-2-home.jpg"
+      },
+      "matches_test": true
+    },
+    {
+      "case": "go",
+      "repeat": 3,
+      "reset": {
+        "metrics": {
+          "home_error_m": 4.372008969702541e-06,
+          "clock_h": 0.0,
+          "case": "go",
+          "samples": 0.0,
+          "reserve_wh": 40.0,
+          "cell_wh": 30.0,
+          "battery_wh": 10.0
+        },
+        "reset": true
+      },
+      "result": {
+        "decision": "GO",
+        "observations": {
+          "samples": 1.0,
+          "home_pose": [
+            6.838134725128952e-13,
+            -4.4226189904739127e-13,
+            0.044995627991030275
+          ],
+          "site_poses": [
+            [
+              0.6000000000009817,
+              1.9356250907653918e-13,
+              0.044995627991030275
+            ],
+            [
+              0.600000000003639,
+              3.9512251998052863e-13,
+              0.044995627991030275
+            ]
+          ],
+          "home_camera_readable": true,
+          "marker": {
+            "visible": true,
+            "reason": "detected",
+            "pixels": 342.0
+          },
+          "initial_pose": [
+            -1.1193781401797058e-13,
+            1.100830196443247e-12,
+            0.04499562799103022
+          ]
+        },
+        "summary": "GO, 1 sample(s), 10 Wh remaining.",
+        "evidence": {
+          "site_sha256": "faa172017960c5cd18544584a973dd0368f2b8e941fb19c42e06537baf5de28d",
+          "home_sha256": "17c7e1d31fd4842e2aa9a479df2e490ff04eab0312462cc8e670c09be87e1877"
+        },
+        "backend": "mujoco",
+        "metrics": {
+          "temperature_c": 18.5,
+          "battery_wh": 0.0,
+          "samples": 1.0,
+          "marker_pixels": 342.0,
+          "site_error_m": 4.372008969724817e-06,
+          "home_error_m": 4.372008969723361e-06,
+          "clock_h": 1.2000000000000002,
+          "elapsed_s": 0.9250521669746377,
+          "initial_wh": 40.0,
+          "cell_wh": 10.0,
+          "reserve_wh": 10.0
+        },
+        "lighting": "shadow",
+        "checks": {
+          "site_pose_verified": true,
+          "trip_energy_accounted": true,
+          "ended_at_home": true,
+          "reserve_met": true,
+          "home_camera_readable": true,
+          "gauge_seen": true,
+          "decision_matches_budget": true,
+          "started_at_home": true,
+          "sample_recorded": true
+        },
+        "run_id": "324478250b4542f0a2369f617a55f343",
+        "passed": true,
+        "case": "go"
+      },
+      "frames": {
+        "site": "go-3-site.jpg",
+        "home": "go-3-home.jpg"
+      },
+      "matches_test": true
+    }
+  ],
+  "complete": true,
+  "transport_scope": "loopback only",
+  "rdk_version": "1.19.0",
+  "adapter_source_revision": "f477cc94ea26881ae8beec8b088c07aaaa4a4bd6",
+  "adapter_sdk_version": "0.85.2",
+  "registry_deployed": false,
+  "cpu_architecture": "arm64",
+  "config_sha256": "867c21c4e004228b6ca2dcb77900bf6dcf07a5aebc71c43a023ff215fd1cc3d4",
+  "team_executable_sha256": "199ac0e0fcf9995e4b7b22c80806532353093f336a80df583f101f8a6b0b3c16",
+  "adapter_version": "viam-labs:mujoco-sim source f477cc94ea26881ae8beec8b088c07aaaa4a4bd6"
+}
