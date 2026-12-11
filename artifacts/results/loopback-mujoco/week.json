@@ -1,0 +1,172 @@
+{
+  "source": "viam_live",
+  "transport_scope": "loopback only",
+  "host": "Apple Silicon Mac",
+  "machine": "127.0.0.1:62536",
+  "backend": "mujoco",
+  "registry_deployed": false,
+  "engine_version": "MuJoCo 4.0.0",
+  "rdk_version": "1.19.0",
+  "adapter_source_revision": "f477cc94ea26881ae8beec8b088c07aaaa4a4bd6",
+  "adapter_sdk_version": "0.85.2",
+  "module_version": "local-build:d6fec6f2b77defbc588afd0b557415c0efff6187413aa56caec580f311f906c7",
+  "team_executable_sha256": "d6fec6f2b77defbc588afd0b557415c0efff6187413aa56caec580f311f906c7",
+  "team_source_sha256": {
+    "src/__init__.py": "68ced58ff01bd69de04e753a9bc70226b5ad07549df24515f0b6f2f958be3643",
+    "src/energy.py": "be3a80059758650cbe040e5e986aec741f36f8319eccac1546c5555deddec3a9",
+    "src/main.py": "c40f11b9665a151bed3aa590b3c377d77d800ec907c91b927d94047142b981aa",
+    "src/mission.py": "1cf1202d7f020f594c13f976c2efba814021081035bf319936c4e0b1b6e04845",
+    "src/models/__init__.py": "2671c1a00260dc989104eb0bb470bfee3bf99ba425c7806709383deb210817ed",
+    "src/models/simjam_test.py": "9d67fb2537bed938ded598ddf7783f333c2fd2408f177874c951ca297e47297d"
+  },
+  "config_sha256": "9f629a5cc84f4343a15f269de635e3a8b61e36493e8b4528cbdb49b618375fd3",
+  "received_utc": "2026-12-11T16:47:17.048262+00:00",
+  "result": {
+    "equal_mass_comparison": {
+      "hybrid": {
+        "total_power_system_kg": 2.0,
+        "initial_store": {
+          "battery_max_w": 160.0,
+          "capacity_wh": 92.0,
+          "cell_max_w": 50.0,
+          "cell_wh": 433.28999999999996,
+          "charge_max_w": 40.0,
+          "battery_wh": 92.0
+        },
+        "at_site_wh": 465.28999999999996,
+        "week": {
+          "depart_site_battery_wh": 57.0,
+          "recorder_wh": 336.0,
+          "final_cell_wh": 47.289999999999964,
+          "final_wh": 69.28999999999996,
+          "depart_site_cell_wh": 72.28999999999996,
+          "missed_hours": 0.0,
+          "reason": "week_complete",
+          "recording_hours": 168.0,
+          "final_battery_wh": 22.0,
+          "returned_with_reserve": true
+        },
+        "masses": {
+          "hydrogen_kg": 0.026,
+          "battery_kg": 0.4,
+          "tank_kg": 1.0,
+          "stack_kg": 0.4,
+          "aux_kg": 0.174
+        }
+      },
+      "battery": {
+        "week": {
+          "depart_site_battery_wh": 80.0,
+          "final_wh": 20.0,
+          "final_cell_wh": 0.0,
+          "recorder_wh": 320.0,
+          "depart_site_cell_wh": 0.0,
+          "missed_hours": 8.0,
+          "reason": "protect_return",
+          "recording_hours": 160.0,
+          "final_battery_wh": 20.0,
+          "returned_with_reserve": true
+        },
+        "initial_store": {
+          "battery_max_w": 800.0,
+          "capacity_wh": 460.0,
+          "cell_max_w": 0.0,
+          "charge_max_w": 200.0,
+          "battery_wh": 460.0,
+          "cell_wh": 0.0
+        },
+        "at_site_wh": 400.0,
+        "total_power_system_kg": 2.0,
+        "masses": {
+          "hydrogen_kg": 0.0,
+          "stack_kg": 0.0,
+          "tank_kg": 0.0,
+          "aux_kg": 0.0,
+          "battery_kg": 2.0
+        }
+      },
+      "assumptions": {
+        "net_stack_efficiency": 0.5,
+        "hours_per_leg": 0.5,
+        "interpretation": "Illustrative inputs and net electrical energy only.",
+        "battery_output_w_per_kg": 400.0,
+        "recorder_w": 2.0,
+        "required_post_return_wh": 20.0,
+        "common_mass": "Same airframe, payload and solar hardware excluded from both budgets.",
+        "outbound_and_return_w": 120.0,
+        "hydrogen_lhv_wh_per_kg": 33330.0,
+        "usable_pack_wh_per_kg": 230.0,
+        "charge_w_per_kg": 100.0
+      },
+      "extra_observation_hours": 8.0
+    },
+    "backend": "mujoco",
+    "lighting": "default",
+    "sunless_checkpoints": {
+      "400": {
+        "depart_site_battery_wh": 80.0,
+        "final_wh": 20.0,
+        "final_cell_wh": 0.0,
+        "recorder_wh": 320.0,
+        "depart_site_cell_wh": 0.0,
+        "missed_hours": 8.0,
+        "reason": "protect_return",
+        "recording_hours": 160.0,
+        "returned_with_reserve": true,
+        "final_battery_wh": 20.0
+      },
+      "416": {
+        "depart_site_battery_wh": 80.0,
+        "recorder_wh": 336.0,
+        "final_cell_wh": 0.0,
+        "final_wh": 20.0,
+        "depart_site_cell_wh": 0.0,
+        "missed_hours": 0.0,
+        "reason": "week_complete",
+        "recording_hours": 168.0,
+        "returned_with_reserve": true,
+        "final_battery_wh": 20.0
+      }
+    }
+  },
+  "checks": {
+    "expected_backend": true,
+    "default_lighting": true,
+    "416_wh_checkpoint": true,
+    "400_wh_checkpoint": true,
+    "battery_at_equal_mass": true,
+    "hybrid_at_equal_mass": true,
+    "hybrid_adds_eight_hours": true,
+    "fresh_status_unchanged": true,
+    "week_repeat_same": true,
+    "status_unchanged_after_go": true,
+    "evidence_unchanged_after_go": true,
+    "normal_go_passed": true
+  },
+  "status_before_first_run": {
+    "before_week": {
+      "metrics": {},
+      "passed": 0,
+      "summary": "No run since reset."
+    },
+    "after_week": {
+      "metrics": {},
+      "passed": 0,
+      "summary": "No run since reset."
+    }
+  },
+  "go": {
+    "run_id": "c6b94eec1b5e477fb483eb49c7837d66",
+    "decision": "GO",
+    "remaining_wh": 10.0,
+    "samples": 1.0,
+    "before_frame_sha256": {
+      "site": "e338fd4889bfcfab22edc683a3540ee87967f93deb1ff8297caf49b3575d0b37",
+      "home": "9b42119dbf83df48ccf36a08cba6212f33be2e5e652556b6b6129a631c4eafcf"
+    },
+    "after_frame_sha256": {
+      "site": "e338fd4889bfcfab22edc683a3540ee87967f93deb1ff8297caf49b3575d0b37",
+      "home": "9b42119dbf83df48ccf36a08cba6212f33be2e5e652556b6b6129a631c4eafcf"
+    }
+  }
+}
