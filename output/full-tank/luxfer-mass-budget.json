@@ -1,0 +1,20 @@
+{
+  "components_g": {
+    "airframe_esc_propellers_avionics_g_budget": 592,
+    "T_Motor_MN4006_KV380_wired_4_g": 272,
+    "A300_g": 720,
+    "regulator_H3_g": 305,
+    "Luxfer_M10H_g_budget": 700,
+    "hydrogen_g": 20.6,
+    "buffer_7S_850mAh_g": 176,
+    "two_converters_g": 48,
+    "hybrid_and_mounts_g_budget": 75,
+    "sensor_payload_g_budget": 50
+  },
+  "conservative_full_takeoff_g": 2958.6,
+  "allowance_to_simulated_3kg_g": 41.4,
+  "guide_tare_g": 660,
+  "distributor_rounded_tare_g": 700,
+  "original_300g_payload_conservative_g": 3208.6,
+  "qualification": "Nominal design allocations. The exact assembly, gas-service variant, availability and actual component weights need supplier/bench verification."
+}

@@ -1,0 +1,24 @@
+{
+  "test": "native gravity and asymmetric rotor response",
+  "passed": true,
+  "motors_off_duration_s": 0.2,
+  "observed_vertical_acceleration_m_s2": -9.810002446174622,
+  "motors_off_drop_m": 0.2779504060745239,
+  "roll_rate_before_rad_s": 0.0,
+  "roll_rate_after_positive_y_rotor_rad_s": 2.307692050933838,
+  "backend": {
+    "engine": "NVIDIA Isaac Sim / PhysX",
+    "integration": "standalone Kit, synchronous force steps",
+    "isaacsim_version": "5.0.0.0",
+    "platform": "Linux-6.18.48+-x86_64-with-glibc2.39",
+    "physics_dt_s": 0.016666666666666666,
+    "physics_steps": 14,
+    "physics_elapsed_s": 0.23333334550261497,
+    "ground_contact": "native net contact force on aircraft in a ground-only collision scene",
+    "gravity_m_s2": -9.81,
+    "solver_device": "cpu",
+    "signed_reaction_torque": false,
+    "measured_pose_animation": "flight.usda",
+    "animation_camera": "/World/Camera"
+  }
+}

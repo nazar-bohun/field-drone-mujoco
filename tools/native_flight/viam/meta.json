@@ -1,0 +1,9 @@
+{
+  "module_id": "hackathons:hydrodrone-native-flight",
+  "visibility": "private",
+  "description": "HydroDrone native Isaac Sim rotor thrust and full-tank vertical endurance experiment.",
+  "entrypoint": "run.sh",
+  "models": [
+    {"api": "rdk:service:generic", "model": "hackathons:hydrodrone-native-flight:experiment"}
+  ]
+}

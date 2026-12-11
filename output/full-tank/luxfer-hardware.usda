@@ -1,0 +1,502 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "World"
+{
+    def Cube "Ground"
+    {
+        color3f[] primvars:displayColor = [(0.3, 0.4, 0.33)]
+        double size = 2
+        float3 xformOp:scale = (165, 15, 0.05)
+        double3 xformOp:translate = (150, 0, -0.05)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "HomePad"
+    {
+        color3f[] primvars:displayColor = [(0.12, 0.45, 0.85)]
+        double size = 2
+        float3 xformOp:scale = (0.8, 0.8, 0.001)
+        double3 xformOp:translate = (0, 0, 0.001)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "SampleSite"
+    {
+        color3f[] primvars:displayColor = [(0.85, 0.12, 0.65)]
+        double size = 2
+        float3 xformOp:scale = (0.8, 0.8, 0.001)
+        double3 xformOp:translate = (300, 0, 0.001)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Xform "Aircraft"
+    {
+        quatf xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:translate = (0, 0, 0.08)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+        def Cube "Hull"
+        {
+            color3f[] primvars:displayColor = [(0.85, 0.35, 0.12)]
+            double size = 2
+            token visibility = "invisible"
+            float3 xformOp:scale = (0.12, 0.12, 0.08)
+            double3 xformOp:translate = (0, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Xform "Visuals" (
+            customData = {
+                bool visualOnly = 1
+            }
+            doc = "Display geometry only. The Hull prim supplies contact geometry."
+        )
+        {
+            def Cube "Arm_A" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.11, 0.14, 0.16)]
+                double size = 2
+                float xformOp:rotateZ = 45
+                float3 xformOp:scale = (0.34, 0.0096, 0.0064)
+                double3 xformOp:translate = (0, 0, -0.044000000000000004)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "Arm_B" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.11, 0.14, 0.16)]
+                double size = 2
+                float xformOp:rotateZ = -45
+                float3 xformOp:scale = (0.34, 0.0096, 0.0064)
+                double3 xformOp:translate = (0, 0, -0.044000000000000004)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+            }
+
+            def Cube "DeckRail_0" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.11, 0.14, 0.16)]
+                double size = 2
+                float3 xformOp:scale = (0.144, 0.008, 0.004)
+                double3 xformOp:translate = (0, -0.072, -0.044000000000000004)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "LandingSkid_0" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.11, 0.14, 0.16)]
+                double size = 2
+                float3 xformOp:scale = (0.12, 0.007, 0.004)
+                double3 xformOp:translate = (0, -0.072, -0.076)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "SkidPost_0_0" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.68, 0.73, 0.76)]
+                double size = 2
+                float3 xformOp:scale = (0.004, 0.004, 0.018)
+                double3 xformOp:translate = (-0.08399999999999999, -0.072, -0.062)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "SkidPost_0_1" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.68, 0.73, 0.76)]
+                double size = 2
+                float3 xformOp:scale = (0.004, 0.004, 0.018)
+                double3 xformOp:translate = (0.08399999999999999, -0.072, -0.062)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "DeckRail_1" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.11, 0.14, 0.16)]
+                double size = 2
+                float3 xformOp:scale = (0.144, 0.008, 0.004)
+                double3 xformOp:translate = (0, 0.072, -0.044000000000000004)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "LandingSkid_1" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.11, 0.14, 0.16)]
+                double size = 2
+                float3 xformOp:scale = (0.12, 0.007, 0.004)
+                double3 xformOp:translate = (0, 0.072, -0.076)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "SkidPost_1_0" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.68, 0.73, 0.76)]
+                double size = 2
+                float3 xformOp:scale = (0.004, 0.004, 0.018)
+                double3 xformOp:translate = (-0.08399999999999999, 0.072, -0.062)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "SkidPost_1_1" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.68, 0.73, 0.76)]
+                double size = 2
+                float3 xformOp:scale = (0.004, 0.004, 0.018)
+                double3 xformOp:translate = (0.08399999999999999, 0.072, -0.062)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "DeckCrossbar_0" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.11, 0.14, 0.16)]
+                double size = 2
+                float3 xformOp:scale = (0.007, 0.12, 0.004)
+                double3 xformOp:translate = (-0.066, 0, -0.044000000000000004)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "DeckCrossbar_1" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.11, 0.14, 0.16)]
+                double size = 2
+                float3 xformOp:scale = (0.007, 0.12, 0.004)
+                double3 xformOp:translate = (0.066, 0, -0.044000000000000004)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "A300" (
+                customData = {
+                    bool visualOnly = 1
+                }
+                displayName = "H3 Dynamics AEROCELL A300 · 118 × 122 × 115 mm"
+            )
+            {
+                color3f[] primvars:displayColor = [(0.22, 0.38, 0.5)]
+                double size = 2
+                float3 xformOp:scale = (0.059, 0.061, 0.0575)
+                double3 xformOp:translate = (0, 0.05, 0.017499999999999995)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "A300Vent_0" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.07, 0.09, 0.1)]
+                double size = 2
+                float3 xformOp:scale = (0.0025, 0.043, 0.0001)
+                double3 xformOp:translate = (-0.036000000000000004, 0.05, 0.0751)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "A300Vent_1" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.07, 0.09, 0.1)]
+                double size = 2
+                float3 xformOp:scale = (0.0025, 0.043, 0.0001)
+                double3 xformOp:translate = (-0.024, 0.05, 0.0751)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "A300Vent_2" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.07, 0.09, 0.1)]
+                double size = 2
+                float3 xformOp:scale = (0.0025, 0.043, 0.0001)
+                double3 xformOp:translate = (-0.012, 0.05, 0.0751)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "A300Vent_3" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.07, 0.09, 0.1)]
+                double size = 2
+                float3 xformOp:scale = (0.0025, 0.043, 0.0001)
+                double3 xformOp:translate = (0, 0.05, 0.0751)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "A300Vent_4" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.07, 0.09, 0.1)]
+                double size = 2
+                float3 xformOp:scale = (0.0025, 0.043, 0.0001)
+                double3 xformOp:translate = (0.012, 0.05, 0.0751)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "A300Vent_5" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.07, 0.09, 0.1)]
+                double size = 2
+                float3 xformOp:scale = (0.0025, 0.043, 0.0001)
+                double3 xformOp:translate = (0.024, 0.05, 0.0751)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "A300Vent_6" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                color3f[] primvars:displayColor = [(0.07, 0.09, 0.1)]
+                double size = 2
+                float3 xformOp:scale = (0.0025, 0.043, 0.0001)
+                double3 xformOp:translate = (0.036000000000000004, 0.05, 0.0751)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Capsule "Luxfer_M10H" (
+                customData = {
+                    bool visualOnly = 1
+                }
+                displayName = "Luxfer M10H · 87 × 281 mm"
+            )
+            {
+                uniform token axis = "X"
+                float3[] extent = [(-0.1405, -0.0435, -0.0435), (0.1405, 0.0435, 0.0435)]
+                double height = 0.19400000000000003
+                color3f[] primvars:displayColor = [(0.74, 0.79, 0.7)]
+                double radius = 0.0435
+                double3 xformOp:translate = (0, -0.069, 0.0034999999999999892)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "TankBand_0" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                uniform token axis = "X"
+                double height = 0.008
+                color3f[] primvars:displayColor = [(0.11, 0.14, 0.16)]
+                double radius = 0.044199999999999996
+                double3 xformOp:translate = (-0.06208000000000001, -0.069, 0.0034999999999999892)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "TankBand_1" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                uniform token axis = "X"
+                double height = 0.008
+                color3f[] primvars:displayColor = [(0.11, 0.14, 0.16)]
+                double radius = 0.044199999999999996
+                double3 xformOp:translate = (0.06208000000000001, -0.069, 0.0034999999999999892)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cylinder "Motor_1" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                double height = 0.028
+                color3f[] primvars:displayColor = [(0.68, 0.73, 0.76)]
+                double radius = 0.019
+                double3 xformOp:translate = (0.24041630560342617, 0.24041630560342617, -0.030000000000000006)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Mesh "Propeller_1" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [6, 6]
+                int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+                point3f[] points = [(-0, 0.004445, 0), (-0.128016, 0.016891, 0), (-0.1778, 0.0065786, 0), (-0.167132, -0.0030226, 0), (-0.07112, -0.013335, 0), (-0, -0.004445, 0), (0, -0.004445, 0), (0.128016, -0.016891, 0), (0.1778, -0.0065786, 0), (0.167132, 0.0030226, 0), (0.07112, 0.013335, 0), (0, 0.004445, 0)]
+                color3f[] primvars:displayColor = [(0.07, 0.09, 0.1)]
+                uniform token subdivisionScheme = "none"
+                float xformOp:rotateZ = 20
+                double3 xformOp:translate = (0.24041630560342617, 0.24041630560342617, -0.014000000000000005)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Cylinder "Motor_2" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                double height = 0.028
+                color3f[] primvars:displayColor = [(0.68, 0.73, 0.76)]
+                double radius = 0.019
+                double3 xformOp:translate = (-0.24041630560342617, 0.24041630560342617, -0.030000000000000006)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Mesh "Propeller_2" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [6, 6]
+                int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+                point3f[] points = [(-0, 0.004445, 0), (-0.128016, 0.016891, 0), (-0.1778, 0.0065786, 0), (-0.167132, -0.0030226, 0), (-0.07112, -0.013335, 0), (-0, -0.004445, 0), (0, -0.004445, 0), (0.128016, -0.016891, 0), (0.1778, -0.0065786, 0), (0.167132, 0.0030226, 0), (0.07112, 0.013335, 0), (0, 0.004445, 0)]
+                color3f[] primvars:displayColor = [(0.07, 0.09, 0.1)]
+                uniform token subdivisionScheme = "none"
+                float xformOp:rotateZ = 58
+                double3 xformOp:translate = (-0.24041630560342617, 0.24041630560342617, -0.014000000000000005)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Cylinder "Motor_3" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                double height = 0.028
+                color3f[] primvars:displayColor = [(0.68, 0.73, 0.76)]
+                double radius = 0.019
+                double3 xformOp:translate = (-0.24041630560342617, -0.24041630560342617, -0.030000000000000006)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Mesh "Propeller_3" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [6, 6]
+                int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+                point3f[] points = [(-0, 0.004445, 0), (-0.128016, 0.016891, 0), (-0.1778, 0.0065786, 0), (-0.167132, -0.0030226, 0), (-0.07112, -0.013335, 0), (-0, -0.004445, 0), (0, -0.004445, 0), (0.128016, -0.016891, 0), (0.1778, -0.0065786, 0), (0.167132, 0.0030226, 0), (0.07112, 0.013335, 0), (0, 0.004445, 0)]
+                color3f[] primvars:displayColor = [(0.07, 0.09, 0.1)]
+                uniform token subdivisionScheme = "none"
+                float xformOp:rotateZ = 96
+                double3 xformOp:translate = (-0.24041630560342617, -0.24041630560342617, -0.014000000000000005)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Cylinder "Motor_4" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                double height = 0.028
+                color3f[] primvars:displayColor = [(0.68, 0.73, 0.76)]
+                double radius = 0.019
+                double3 xformOp:translate = (0.24041630560342617, -0.24041630560342617, -0.030000000000000006)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Mesh "Propeller_4" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                uniform bool doubleSided = 1
+                int[] faceVertexCounts = [6, 6]
+                int[] faceVertexIndices = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+                point3f[] points = [(-0, 0.004445, 0), (-0.128016, 0.016891, 0), (-0.1778, 0.0065786, 0), (-0.167132, -0.0030226, 0), (-0.07112, -0.013335, 0), (-0, -0.004445, 0), (0, -0.004445, 0), (0.128016, -0.016891, 0), (0.1778, -0.0065786, 0), (0.167132, 0.0030226, 0), (0.07112, 0.013335, 0), (0, 0.004445, 0)]
+                color3f[] primvars:displayColor = [(0.07, 0.09, 0.1)]
+                uniform token subdivisionScheme = "none"
+                float xformOp:rotateZ = 134
+                double3 xformOp:translate = (0.24041630560342617, -0.24041630560342617, -0.014000000000000005)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+            }
+
+            def Camera "HardwareCamera" (
+                customData = {
+                    bool visualOnly = 1
+                }
+            )
+            {
+                float2 clippingRange = (0.02, 500)
+                float focalLength = 34
+                float horizontalAperture = 36
+                float verticalAperture = 24
+                matrix4d xformOp:transform = ( (0.8143183938295145, 0.5804184296444413, 0, 0), (-0.2847842651682911, 0.39954807351969185, 0.8713548411865621, -0), (0.5057504085845861, -0.7095602747306131, 0.490653381462658, 0), (0.67, -0.9399999999999998, 0.65, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform"]
+            }
+        }
+    }
+}

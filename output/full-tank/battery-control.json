@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "description": "Local calm native MuJoCo matched-mass environmental survey comparison; time in simulated seconds.",
+  "base_profile": {
+    "path": "luxfer-sampling-profile.json",
+    "sha256": "e950e5f1cb93a28dd0d1ca61c33b45f07201926fdd5e35ec367f154063a74433"
+  },
+  "native_source_sha256": {
+    "common.py": "0eac71d4625e95c6fb7279cb7f4ab460dae71b7bf7eadb6faa2887f6c4504a68",
+    "sampling_flight.py": "497a665879a86731a2b5da912a8c22ae2416bb3b0dd00561b9c52b44f6937030",
+    "mujoco_flight.py": "88b8b1ca41297ee47fc136de70b096f9ed1b6f32b4552ddd771eebf383874e0a"
+  },
+  "powertrain": {
+    "manufacturer": "NorteLabs",
+    "model": "B Range 6S4P232",
+    "datasheet": "https://nortelabs.com/wp-content/uploads/2025/03/Datasheet-B-Range-6S-232-Ah.pdf",
+    "nominal_v": 21.6,
+    "capacity_ah": 23.2,
+    "rated_energy_wh": 501.12,
+    "pack_mass_g": 1804,
+    "rated_continuous_current_a_at_0_to_35_c": 50,
+    "converter_operating_min_v": 18,
+    "converter_manufacturer_source": "https://www.vicorpower.com/documents/datasheets/DCM3623x36G26C2yzz_ds.pdf",
+    "design_draw_limit_w": 500,
+    "rated_current_times_18v_w": 900,
+    "peak_continuous_input_current_upper_bound_a_at_18v": 27.77777777777778,
+    "additional_pack_discharge_efficiency": 0.95,
+    "voltage_model": "SOC-based constant-Wh calculation. Flight duration conditional on remaining above the converter 18 V minimum under actual load; the 20% floor is an assumed sensitivity, not a measured voltage threshold."
+  },
+  "mass_g": {
+    "shared_airframe_esc_rotors_avionics": 592,
+    "four_MN4006_motors": 272,
+    "sensor": 50,
+    "two_converters": 48,
+    "retained_mounts_wiring_and_power_integration_allowance": 75,
+    "battery": 1804,
+    "ballast": 159,
+    "total": 3000
+  },
+  "battery_overrides": {
+    "name": "NorteLabs 6S4P232 battery-only matched aircraft",
+    "dry_mass_kg": 3.0,
+    "full_h2_g": 0.0,
+    "h2_reserve_g": 0.0,
+    "inaccessible_h2_g": 0.0,
+    "stack_net_w": 0.0,
+    "stack_ramp_w_s": 0.0,
+    "battery_wh": 501.12,
+    "battery_discharge_limit_w": 500.0,
+    "battery_charge_limit_w": 0.0
+  },
+  "dt_s": 0.03333333333333333,
+  "wind_m_s": 0,
+  "comparison": "Constant-mass battery case; takeoff/travel/sample/landing criteria, rotor calibration and controller unchanged. The hydrogen aircraft lightens as fuel is consumed.",
+  "cases": {
+    "hybrid": {
+      "airborne_s": 1776.0,
+      "observed_on_site_s": 1634.633333332504,
+      "sample_observed_s": 84.83333333333333,
+      "landing_vertical_velocity_m_s": -0.2876232360422426,
+      "horizontal_pad_error_m": 1.4918957972462817e-07,
+      "peak_bus_w": 414.99996200496787,
+      "mean_hover_bus_w": 331.51417154555145,
+      "minimum_battery_soc": 0.1524695415717613,
+      "final_battery_soc": 0.1524695415717613,
+      "h2_used_g": 8.18720816493577,
+      "tank_remaining_g": 12.412791835064231,
+      "energy_wh": {
+        "bus": 163.59493244543947,
+        "stack": 147.96159334261546,
+        "battery_discharged": 15.635821985848724,
+        "battery_charged": 0.0019757292699214258,
+        "spilled": 0.0005071537697693484
+      },
+      "native_steps": 53296,
+      "completed": true,
+      "reserve_met": true,
+      "end_reason": "landed",
+      "return_budget": {
+        "reason": "battery reserve",
+        "return_distance_m": 299.9999999999998,
+        "transit_budget_s": 80.99999999999994,
+        "descent_budget_s": 15.571428571428571,
+        "fuel_budget_g": 0.44530158730158703,
+        "battery_budget_wh": 1.9138328749401505
+      },
+      "takeoff_mass_kg": 3.0,
+      "final_mass_kg": 2.991812791835064,
+      "backend": {
+        "engine": "MuJoCo",
+        "mujoco_version": "3.3.7",
+        "physics_dt_s": 0.03333333333333333,
+        "physics_steps": 53296,
+        "physics_elapsed_s": 1776.533333332375,
+        "integration": "unconstrained free body; four separate local body-frame force actuators",
+        "ground_contact": "native hull-plane contact at the measured output pose",
+        "gravity_m_s2": -9.81,
+        "signed_reaction_torque": false
+      }
+    },
+    "battery": {
+      "airborne_s": 4098.266666666666,
+      "observed_on_site_s": 3957.0666666637253,
+      "sample_observed_s": 84.2,
+      "landing_vertical_velocity_m_s": -0.2866761074210908,
+      "horizontal_pad_error_m": 1.0770148689325556e-07,
+      "peak_bus_w": 437.56294319161043,
+      "mean_hover_bus_w": 331.7730176947885,
+      "minimum_battery_soc": 0.1066146749476566,
+      "final_battery_soc": 0.1066146749476566,
+      "h2_used_g": 0.0,
+      "tank_remaining_g": 0.0,
+      "energy_wh": {
+        "bus": 377.702191385818,
+        "stack": 0.0,
+        "battery_discharged": 377.702191385818,
+        "battery_charged": 0.0,
+        "spilled": 0.0
+      },
+      "native_steps": 122950,
+      "completed": true,
+      "reserve_met": true,
+      "end_reason": "landed",
+      "return_budget": {
+        "reason": "battery reserve",
+        "return_distance_m": 299.99999999999983,
+        "transit_budget_s": 80.99999999999996,
+        "descent_budget_s": 15.571428571428568,
+        "fuel_budget_g": 0.0,
+        "battery_budget_wh": 10.422437806066654
+      },
+      "takeoff_mass_kg": 3.0,
+      "final_mass_kg": 3.0,
+      "backend": {
+        "engine": "MuJoCo",
+        "mujoco_version": "3.3.7",
+        "physics_dt_s": 0.03333333333333333,
+        "physics_steps": 122950,
+        "physics_elapsed_s": 4098.333333330295,
+        "integration": "unconstrained free body; four separate local body-frame force actuators",
+        "ground_contact": "native hull-plane contact at the measured output pose",
+        "gravity_m_s2": -9.81,
+        "signed_reaction_torque": false
+      },
+      "pack_energy_drawn_wh": 397.58125409023035
+    },
+    "battery_20pct_floor": {
+      "airborne_s": 3581.233333333333,
+      "observed_on_site_s": 3440.033333330862,
+      "sample_observed_s": 84.2,
+      "landing_vertical_velocity_m_s": -0.2866761074210909,
+      "horizontal_pad_error_m": 1.0770148683052233e-07,
+      "peak_bus_w": 437.56294319161043,
+      "mean_hover_bus_w": 331.8139865022145,
+      "minimum_battery_soc": 0.2066196963836108,
+      "final_battery_soc": 0.2066196963836108,
+      "h2_used_g": 0.0,
+      "tank_remaining_g": 0.0,
+      "energy_wh": {
+        "bus": 330.0934008606687,
+        "stack": 0.0,
+        "battery_discharged": 330.0934008606687,
+        "battery_charged": 0.0,
+        "spilled": 0.0
+      },
+      "native_steps": 107439,
+      "completed": true,
+      "reserve_met": true,
+      "end_reason": "landed",
+      "return_budget": {
+        "reason": "battery reserve",
+        "return_distance_m": 299.99999999999983,
+        "transit_budget_s": 80.99999999999996,
+        "descent_budget_s": 15.571428571428568,
+        "fuel_budget_g": 0.0,
+        "battery_budget_wh": 10.422437806066654
+      },
+      "takeoff_mass_kg": 3.0,
+      "final_mass_kg": 3.0,
+      "backend": {
+        "engine": "MuJoCo",
+        "mujoco_version": "3.3.7",
+        "physics_dt_s": 0.03333333333333333,
+        "physics_steps": 107439,
+        "physics_elapsed_s": 3581.2999999974004,
+        "integration": "unconstrained free body; four separate local body-frame force actuators",
+        "ground_contact": "native hull-plane contact at the measured output pose",
+        "gravity_m_s2": -9.81,
+        "signed_reaction_torque": false
+      },
+      "pack_energy_drawn_wh": 347.466737748245
+    }
+  },
+  "sensitivity_override": {
+    "battery_20pct_floor": {
+      "battery_min_soc": 0.2
+    }
+  }
+}

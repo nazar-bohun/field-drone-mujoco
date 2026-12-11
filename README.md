@@ -2,6 +2,10 @@
 
 Can a drone leave its home pad, collect a reading at a stream and get back with 10 Wh in reserve? HydroDrone tests that decision with a scripted transfer, a simulator-measured landing position and a camera-visible gauge. The orange block represents the drone. The magenta gauge represents a fixed, synthetic 18.5 °C reading. The experiment measures mission decisions and visual detection. Aircraft flight dynamics and real hydrogen endurance require separate measurements.
 
+## Full-tank flight dynamics
+
+A separate 3 kg environmental survey experiment flies a 300 m route using native MuJoCo and Isaac Sim dynamics. It compares hydrogen and battery endurance, links the component assumptions, and includes the measured trajectory. [Flight results and hardware evidence](output/full-tank/comparison.md) · [Run the experiment](output/full-tank/RUN.md)
+
 ## Run the judged test
 
 [Watch the 42-second replay of the scored Viam camera frames](artifacts/hydrodrone-demo.mp4). It shows the four acceptance cases and the low-angle lighting test on the local Mac.

@@ -1,0 +1,20 @@
+{
+  "pose_samples": 8884,
+  "max_quaternion_norm_error": 1.0243337955628817e-07,
+  "seconds_from_usd": 1776.5334259867668,
+  "seconds_from_engine": 1776.5334259867668,
+  "seconds_from_steps": 1776.5333333333333,
+  "native_clock_delta_s": 9.26534335121687e-05,
+  "final_xyz_m": [
+    -4.183984856354073e-06,
+    -3.7911852359684417e-06,
+    0.07999996840953827
+  ],
+  "max_z_m": 6.130746364593506,
+  "max_x_m": 300.0251770019531,
+  "horizontal_error_from_usd_m": 5.64613272706419e-06,
+  "minimum_horizontal_site_distance_m": 6.103515625352043e-05,
+  "ground_contact_final_trace": true,
+  "on_site_usd_pose_count": 8173,
+  "on_site_max_3d_error_m": 0.10046386723613177
+}
