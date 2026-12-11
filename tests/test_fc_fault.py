@@ -7,28 +7,28 @@ from models import h2sim
 
 @pytest.fixture(scope="module")
 def flights():
-    args = dict(h2_g=4.0, wind=8.0, planner="safe", seed=2)
-    return {time: h2sim.run(**args, fc_fault_at_s=time) for time in (6.0, 134.0)}
+    args = dict(h2_g=4.0, wind=8.0, planner="safe", seed=1)
+    return {time: h2sim.run(**args, fc_fault_at_s=time) for time in (5.0, 100.0)}
 
 
 def test_unannounced_failure_outbound_and_on_return(flights):
-    early, late = flights[6.0], flights[134.0]
+    early, late = flights[5.0], flights[100.0]
     a, b = early["metrics"], late["metrics"]
     assert a["decision"] == b["decision"] == "GO"
-    assert a["planned_need_g"] == b["planned_need_g"] == 3.272
+    assert a["planned_need_g"] == b["planned_need_g"] == 3.647
     assert a["fc_fault_phase"] == "out" and b["fc_fault_phase"] == "back"
     assert a["sampled"] and b["sampled"]
 
     assert not early["passed"] and a["crashed"] and not a["landed_on_pad"]
     assert a["min_battery_soc"] == 0
-    assert math.hypot(*a["final_xyz"][:2]) > 200
+    assert math.hypot(*a["final_xyz"][:2]) == pytest.approx(162.32, abs=0.1)
     assert "crashed with" in early["summary"]
-    assert a["h2_end_g"] == pytest.approx(3.9623, abs=0.001)
+    assert a["h2_end_g"] == pytest.approx(3.9694, abs=0.001)
 
     assert late["passed"] and b["landed_on_pad"] and not b["crashed"]
-    assert 0.49 < b["min_battery_soc"] < 0.52
+    assert b["min_battery_soc"] == pytest.approx(0.364, abs=0.001)
     assert math.hypot(*b["final_xyz"][:2]) < 0.6
-    assert b["h2_end_g"] == pytest.approx(2.6458, abs=0.001)
+    assert b["h2_end_g"] == pytest.approx(3.0038, abs=0.001)
 
 
 def test_stack_shutdown_is_immediate_and_permanent(flights):
@@ -41,6 +41,13 @@ def test_stack_shutdown_is_immediate_and_permanent(flights):
         assert all(row["fc_w"] == 0 for row in after)
         assert all(row["h2_g"] == metrics["fc_fault_h2_g"] for row in after)
         assert metrics["h2_end_g"] == metrics["fc_fault_h2_g"]
+
+
+def test_sixty_second_fault_crashes_before_return():
+    result = h2sim.run(4.0, 8.0, fc_fault_at_s=60)
+    assert result["metrics"]["fc_fault_triggered_at_s"] == 60
+    assert result["metrics"]["crashed"] and not result["metrics"]["landed_on_pad"]
+    assert not result["passed"]
 
 
 def test_first_physics_step_at_or_after_threshold():
@@ -57,7 +64,7 @@ def test_invalid_fault_time_rejected_before_planning(value):
 
 def test_unreached_cutoff_leaves_original_result_intact():
     basic = h2sim.run()
-    assert basic["passed"] and basic["metrics"]["h2_end_g"] == pytest.approx(2.1152, abs=0.001)
+    assert basic["passed"] and basic["metrics"]["h2_end_g"] == pytest.approx(2.0125, abs=0.001)
     future = h2sim.run(fc_fault_at_s=1000)
     meta = future["metrics"]
     assert meta["fc_fault_triggered"] is False and meta["fc_fault_phase"] is None

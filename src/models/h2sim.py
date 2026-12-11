@@ -1,6 +1,7 @@
 """Hydrogen-hybrid quadrotor mission in MuJoCo.
 
-Physics: MuJoCo flies a 3 kg quadrotor with four thrust actuators, a cascaded
+Physics: MuJoCo flies a 5.1 kg quadrotor (22-inch rotors) carrying an IE-SOAR-800-class
+fuel-cell module with four thrust actuators, a cascaded
 position/attitude controller and aerodynamic drag in wind (applied as a force).
 Power: each rotor's simulated thrust -> momentum-theory shaft power -> electrical
 load. A PEM fuel cell (Larminie-Dicks polarization curve) supplies the load up to
@@ -8,8 +9,11 @@ its rating with a ramp limit; a small buffer battery covers peaks. Hydrogen use 
 computed from fuel-cell current via Faraday's law. If hydrogen or battery runs
 out, available thrust is cut and the drone comes down in the physics.
 
-All component parameters are illustrative assumptions, sized like a ~800 W
-UAV fuel-cell module. Not a model of any specific product.
+The power train (h2power.py) uses published equations and parameters: Nernst
+open-circuit voltage, Larminie-Dicks activation/ohmic/concentration losses, Faraday
+hydrogen use, balance-of-plant and DC-DC losses, hydrogen LHV, and a 350 bar tank with
+real-gas density. It is calibrated to the IE-SOAR 800 W datasheet (reproduces its
+8.8 h at 400 W from a 9 L, 350 bar cylinder). Airframe numbers are assumptions.
 """
 import argparse, json, math, os, sys
 
@@ -19,6 +23,11 @@ if "--view" not in sys.argv:
 from pathlib import Path
 import numpy as np
 import mujoco
+
+try:
+    from . import h2power
+except ImportError:  # run as a script
+    import h2power
 
 HERE = Path(__file__).resolve().parent
 
@@ -34,31 +43,34 @@ SCENE_XML = r"""<mujoco model="h2-quad">
     <camera name="overview" pos="75 -120 60" xyaxes="1 0 0 0 .45 .9"/>
     <body name="drone" pos="0 0 0.19">
       <freejoint/>
-      <!-- airframe + motors 1.2 kg, fuel-cell module 0.9 kg, tank + regulator 0.6 kg, payload 0.3 kg -->
-      <geom name="frame" type="box" size=".12 .12 .04" mass="1.2" rgba=".2 .2 .25 1"/>
-      <geom name="fuelcell" type="box" pos="0 0 .07" size=".08 .06 .04" mass="0.9" rgba=".2 .5 .9 1"/>
-      <geom name="tank" type="capsule" pos="0 0 -.07" quat="0.7071 0 0.7071 0" size=".05 .12" mass="0.6" rgba=".85 .85 .85 1"/>
-      <geom name="payload" type="box" pos="0 0 -.15" size=".04 .04 .03" mass="0.3" rgba=".9 .3 .2 1"/>
-      <geom name="arm1" type="capsule" fromto="0 0 0 .18 .18 0" size=".012" mass="0"/>
-      <geom name="arm2" type="capsule" fromto="0 0 0 -.18 .18 0" size=".012" mass="0"/>
-      <geom name="arm3" type="capsule" fromto="0 0 0 -.18 -.18 0" size=".012" mass="0"/>
-      <geom name="arm4" type="capsule" fromto="0 0 0 .18 -.18 0" size=".012" mass="0"/>
-      <geom type="cylinder" pos=".18 .18 .02" size=".13 .004" mass="0" rgba=".6 .6 .6 .4" contype="0" conaffinity="0"/>
-      <geom type="cylinder" pos="-.18 .18 .02" size=".13 .004" mass="0" rgba=".6 .6 .6 .4" contype="0" conaffinity="0"/>
-      <geom type="cylinder" pos="-.18 -.18 .02" size=".13 .004" mass="0" rgba=".6 .6 .6 .4" contype="0" conaffinity="0"/>
-      <geom type="cylinder" pos=".18 -.18 .02" size=".13 .004" mass="0" rgba=".6 .6 .6 .4" contype="0" conaffinity="0"/>
-      <site name="r1" pos=".18 .18 .02"/>
-      <site name="r2" pos="-.18 .18 .02"/>
-      <site name="r3" pos="-.18 -.18 .02"/>
-      <site name="r4" pos=".18 -.18 .02"/>
+      <!-- frame+motors+ESCs+props 2.3 kg, IE-SOAR 800 FCPM 1.45 kg, regulator 0.315 kg,
+           0.5 L Type IV tank 0.45 kg, 6S 650 mAh buffer 0.11 kg, avionics+sensor payload 0.5 kg -->
+      <geom name="frame" type="box" size=".14 .14 .04" mass="2.3" rgba=".2 .2 .25 1"/>
+      <geom name="fuelcell" type="box" pos="0 0 .09" size=".115 .054 .06" mass="1.45" rgba=".2 .5 .9 1"/>
+      <geom name="regulator" type="box" pos=".09 0 -.06" size=".04 .03 .03" mass="0.315" rgba=".6 .6 .6 1"/>
+      <geom name="tank" type="capsule" pos="-.02 0 -.08" quat="0.7071 0 0.7071 0" size=".045 .1" mass="0.45" rgba=".85 .85 .85 1"/>
+      <geom name="battery" type="box" pos="0 .08 -.05" size=".04 .02 .015" mass="0.11" rgba=".3 .3 .3 1"/>
+      <geom name="payload" type="box" pos="0 0 -.15" size=".05 .05 .03" mass="0.5" rgba=".9 .3 .2 1"/>
+      <geom name="arm1" type="capsule" fromto="0 0 0 .283 .283 0" size=".014" mass="0"/>
+      <geom name="arm2" type="capsule" fromto="0 0 0 -.283 .283 0" size=".014" mass="0"/>
+      <geom name="arm3" type="capsule" fromto="0 0 0 -.283 -.283 0" size=".014" mass="0"/>
+      <geom name="arm4" type="capsule" fromto="0 0 0 .283 -.283 0" size=".014" mass="0"/>
+      <geom type="cylinder" pos=".283 .283 .02" size=".279 .004" mass="0" rgba=".6 .6 .6 .4" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-.283 .283 .02" size=".279 .004" mass="0" rgba=".6 .6 .6 .4" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos="-.283 -.283 .02" size=".279 .004" mass="0" rgba=".6 .6 .6 .4" contype="0" conaffinity="0"/>
+      <geom type="cylinder" pos=".283 -.283 .02" size=".279 .004" mass="0" rgba=".6 .6 .6 .4" contype="0" conaffinity="0"/>
+      <site name="r1" pos=".283 .283 .02"/>
+      <site name="r2" pos="-.283 .283 .02"/>
+      <site name="r3" pos="-.283 -.283 .02"/>
+      <site name="r4" pos=".283 -.283 .02"/>
       <site name="imu"/>
     </body>
   </worldbody>
   <actuator>
-    <motor name="m1" site="r1" gear="0 0 1 0 0 -.0201" ctrlrange="0 15"/>
-    <motor name="m2" site="r2" gear="0 0 1 0 0 .0201" ctrlrange="0 15"/>
-    <motor name="m3" site="r3" gear="0 0 1 0 0 -.0201" ctrlrange="0 15"/>
-    <motor name="m4" site="r4" gear="0 0 1 0 0 .0201" ctrlrange="0 15"/>
+    <motor name="m1" site="r1" gear="0 0 1 0 0 -.0201" ctrlrange="0 32"/>
+    <motor name="m2" site="r2" gear="0 0 1 0 0 .0201" ctrlrange="0 32"/>
+    <motor name="m3" site="r3" gear="0 0 1 0 0 -.0201" ctrlrange="0 32"/>
+    <motor name="m4" site="r4" gear="0 0 1 0 0 .0201" ctrlrange="0 32"/>
   </actuator>
   <sensor>
     <framepos name="drone_pos" objtype="site" objname="imu"/>
@@ -70,23 +82,21 @@ G = 9.81
 RHO = 1.225
 F_CONST = 96485.0
 M_H2 = 2.016e-3  # kg/mol
-# --- rotor / drive (assumptions) ---
-ROTOR_R = 0.13
+# --- rotor / drive (assumptions for a 22-inch, ~5 kg class quad) ---
+ROTOR_R = 0.279
 ROTOR_A = math.pi * ROTOR_R**2
-FIG_MERIT = 0.6
-DRIVE_EFF = 0.80      # motor + ESC
+FIG_MERIT = 0.65
+DRIVE_EFF = 0.85      # motor + ESC
 AVIONICS_W = 20.0     # flight computer, radio, sensor payload
-CDA = 0.10            # drag area, m^2
-# --- fuel cell (assumptions) ---
-FC_CELLS = 40
-FC_AREA = 40.0        # cm^2 per cell
-FC_MAX_W = 800.0      # net rating
-FC_AUX_W = 30.0       # blower / controller parasitic
-I_PEAK = 0.921        # A/cm^2 at the peak of this stack's gross power curve
-FC_RAMP = 150.0       # W/s
-# --- buffer battery (assumption) ---
-BATT_WH = 20.0
-BATT_MAX_CHARGE_W = 120.0
+CDA = 0.15            # drag area, m^2
+ARM = 0.283           # m, rotor offset along x and y
+F_MAX = 32.0          # N per rotor
+# --- fuel cell: see h2power.py (IE-SOAR 800 W calibrated) ---
+FC_MAX_W = h2power.P_NET_MAX
+FC_RAMP = h2power.RAMP_W_S
+# --- buffer battery: 6S 650 mAh LiPo ---
+BATT_WH = 6 * 3.7 * 0.65
+BATT_MAX_CHARGE_W = 100.0
 # --- mission ---
 CRUISE_ALT = 6.0
 CRUISE_V = 8.0
@@ -97,33 +107,13 @@ TIMEOUT_S = 240.0
 
 
 def cell_voltage(i):
-    """Larminie-Dicks PEM cell polarization, i in A/cm^2."""
-    i = max(i, 1e-6)
-    return 1.0 - 0.03 * math.log(i / 1e-3) - 0.20 * i - 3e-5 * math.exp(8 * i) if i > 1e-3 else 1.0
+    """Cell voltage at current density i in A/cm^2 (kept for callers of the old API)."""
+    return h2power.cell_voltage_ma(i * 1000.0)
 
 
-def fc_gross_power(i):
-    return FC_CELLS * cell_voltage(i) * i * FC_AREA
-
-
-def fc_current_for(p_gross):
-    """Return current density on the rising branch of the stack power curve."""
-    lo, hi = 0.0, I_PEAK
-    for _ in range(40):
-        mid = (lo + hi) / 2
-        if fc_gross_power(mid) < p_gross:
-            lo = mid
-        else:
-            hi = mid
-    return hi
-
-
-def h2_rate_g_s(p_gross):
-    if p_gross <= 0:
-        return 0.0
-    i = fc_current_for(p_gross)
-    amps = i * FC_AREA
-    return FC_CELLS * amps / (2 * F_CONST) * M_H2 * 1000
+def h2_rate_g_s(p_net):
+    """Hydrogen flow (g/s) for p_net watts delivered to the bus."""
+    return h2power.h2_rate_g_s(p_net)
 
 
 def rotor_power(f):
@@ -133,19 +123,21 @@ def rotor_power(f):
 
 ALLOC = np.linalg.inv(np.array([
     [1, 1, 1, 1],
-    [.18, .18, -.18, -.18],
-    [-.18, .18, .18, -.18],
+    [ARM, ARM, -ARM, -ARM],
+    [-ARM, ARM, ARM, -ARM],
     [-.0201, .0201, -.0201, .0201]]))
 
 
 class Wind:
     def __init__(self, speed, seed):
-        self.speed, self.rng, self.g = speed, np.random.default_rng(seed), 0.0
+        self.speed, self.rng, self.g, self.gy = speed, np.random.default_rng(seed), 0.0, 0.0
 
     def at(self, t, dt):
         self.g += (-self.g * dt / 3.0) + 0.35 * math.sqrt(dt) * self.rng.standard_normal()
         w = self.speed * (1 + 0.25 * math.sin(0.4 * t) + self.g) if self.speed else 0.0
-        return np.array([w, 0.0, 0.0])  # blows toward the post: tailwind out, headwind home
+        self.gy += (-self.gy * dt / 2.0) + 0.30 * math.sqrt(dt) * self.rng.standard_normal()
+        cross = self.speed * 0.35 * self.gy if self.speed else 0.0
+        return np.array([w, cross, 0.0])  # along-route: tailwind out, headwind home; plus crosswind gusts
 
 
 def validate_fc_fault_at_s(value):
@@ -183,6 +175,8 @@ def fly(h2_g, wind_speed, seed=1, post_x=300.0, observer=None, keep_trace=True, 
     sampled = False
     trace, min_soc, max_tilt, peak_load = [], soc_wh, 0.0, 0.0
     h2_out_at = None
+    sample_err, sample_tilt, sample_reads = [], [], []
+    sensor_rng = np.random.default_rng(seed + 1000)
     fault_time, fault_phase, fault_h2 = None, None, None
     crashed = False
     n_steps = int(TIMEOUT_S / dt)
@@ -203,6 +197,11 @@ def fly(h2_g, wind_speed, seed=1, post_x=300.0, observer=None, keep_trace=True, 
         if phase == "climb" and err < 0.5: phase = "out"
         elif phase == "out" and err < SAMPLE_RADIUS and np.linalg.norm(v) < 1.0: phase = "sample"
         elif phase == "sample":
+            # sensor: a temperature probe under the drone; readings get noisier as the drone drifts or tilts
+            err_now = float(np.linalg.norm(p - post))
+            tilt_now = math.degrees(math.acos(max(-1, min(1, R[2, 2]))))
+            sample_err.append(err_now); sample_tilt.append(tilt_now)
+            sample_reads.append(18.5 + sensor_rng.normal(0, 0.05 + 0.4 * err_now + 0.02 * tilt_now))
             hold_t = hold_t + dt if np.linalg.norm(p - post) < SAMPLE_RADIUS else 0.0
             if hold_t >= SAMPLE_HOLD_S: sampled, phase = True, "back"
         elif phase == "back" and err < 0.4 and np.linalg.norm(v) < 0.5: phase = "descend"
@@ -222,7 +221,7 @@ def fly(h2_g, wind_speed, seed=1, post_x=300.0, observer=None, keep_trace=True, 
         eR = np.array([eR_m[2, 1], eR_m[0, 2], eR_m[1, 0]])
         tau = inertia * (-60 * eR - 12 * w_body)
         T = float(F @ R[:, 2])
-        f = np.clip(ALLOC @ np.array([T, *tau]), 0, 15)
+        f = np.clip(ALLOC @ np.array([T, *tau]), 0, F_MAX)
         # --- power system ---
         wv = wind.at(t, dt)
         v_air = wv - v
@@ -235,13 +234,13 @@ def fly(h2_g, wind_speed, seed=1, post_x=300.0, observer=None, keep_trace=True, 
         charge = BATT_MAX_CHARGE_W if soc_wh < BATT_WH * 0.9 else 0.0
         if fc_fault_at_s is not None and t >= fc_fault_at_s and fault_time is None:
             fault_time, fault_phase, fault_h2 = round(t, 2), phase, round(h2, 4)
-        stack_available = h2 > 0 and fault_time is None
+        stack_available = h2 > h2power.UNUSABLE_G and fault_time is None
         want = min(load + charge, FC_MAX_W) if stack_available else 0.0
         fc_w = fc_w + np.clip(want - fc_w, -FC_RAMP * dt, FC_RAMP * dt) if stack_available else 0.0
-        h2 -= h2_rate_g_s(fc_w + FC_AUX_W) * dt if fc_w > 0 else 0.0
-        if h2 <= 0 and h2_out_at is None:
+        h2 -= h2_rate_g_s(fc_w) * dt if fc_w > 0 else 0.0
+        if h2 <= h2power.UNUSABLE_G and h2_out_at is None:
             h2_out_at = round(t, 2)
-        h2 = max(h2, 0.0)
+        h2 = max(h2, h2power.UNUSABLE_G * 0.999 if h2 > 0 else 0.0)
         batt_w = load - fc_w   # + discharge, - charge
         soc_wh = min(BATT_WH, soc_wh - batt_w * dt / 3600)
         if soc_wh <= 0:
@@ -269,8 +268,17 @@ def fly(h2_g, wind_speed, seed=1, post_x=300.0, observer=None, keep_trace=True, 
         if crashed:
             break
     p = data.qpos[0:3]
-    result = {"sampled": sampled, "landed_on_pad": bool(phase == "landed" and np.linalg.norm(p[:2] - pad[:2]) < 0.6),
+    sensor = {}
+    if sample_reads:
+        mean_err = float(np.mean(sample_err)); max_tilt_s = float(np.max(sample_tilt))
+        sensor = {"sample_temp_c": round(float(np.mean(sample_reads)), 2),
+                  "sample_temp_std_c": round(float(np.std(sample_reads)), 3),
+                  "sample_mean_offset_m": round(mean_err, 3), "sample_max_tilt_deg": round(max_tilt_s, 1),
+                  "sample_quality": "good" if mean_err < 0.5 and max_tilt_s < 15 else "degraded"}
+    result = {**sensor, "sampled": sampled, "landed_on_pad": bool(phase == "landed" and np.linalg.norm(p[:2] - pad[:2]) < 0.6),
             "h2_start_g": h2_g, "h2_end_g": round(h2, 4), "h2_used_g": round(h2_g - h2, 4),
+            "tank_start_bar": round(h2power.tank_pressure_bar(h2_g), 1), "tank_end_bar": round(h2power.tank_pressure_bar(h2), 1),
+            "h2_usable_end_g": round(max(h2 - h2power.UNUSABLE_G, 0.0), 4),
             "h2_out_at_s": h2_out_at, "min_battery_soc": round(min_soc / BATT_WH, 3),
             "peak_load_w": round(peak_load, 1), "max_tilt_deg": round(max_tilt, 1), "crashed": bool(crashed),
             "flight_time_s": round(data.time, 1), "final_xyz": [round(float(x), 2) for x in p], "trace": trace}
@@ -286,7 +294,7 @@ def plan(h2_g, forecast_wind, planner):
     """Preflight: fly the same mission in the simulator with the planner's wind assumption."""
     assumed = 0.0 if planner == "naive" else forecast_wind * 1.3
     sim = fly(1e3, assumed, seed=99, keep_trace=False)
-    need = sim["h2_used_g"] * (1.0 if planner == "naive" else 1.15) + H2_RESERVE_G
+    need = sim["h2_used_g"] * (1.0 if planner == "naive" else 1.15) + H2_RESERVE_G + h2power.UNUSABLE_G
     return ("GO" if h2_g >= need else "HOLD"), round(need, 3)
 
 
@@ -294,7 +302,7 @@ def score(decision, r, h2_g):
     if decision == "HOLD":
         return {"stayed_on_pad": True, "hydrogen_kept": True}
     return {"collected_sample": r["sampled"], "returned_to_pad": r["landed_on_pad"], "no_crash": not r["crashed"],
-            "hydrogen_reserve_kept": r["h2_end_g"] >= H2_RESERVE_G, "battery_never_empty": r["min_battery_soc"] > 0.05}
+            "hydrogen_reserve_kept": r["h2_end_g"] - h2power.UNUSABLE_G >= H2_RESERVE_G, "battery_never_empty": r["min_battery_soc"] > 0.05}
 
 
 def run(h2_g=3.0, wind=0.0, planner="safe", seed=1, observer=None, *, fc_fault_at_s=None):

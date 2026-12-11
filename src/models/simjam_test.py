@@ -113,27 +113,41 @@ class SimJamTest(Generic, EasyResource):
             interval = self.frame_dt / self.speedup
             for pos, quat in frames:
                 t0 = time.monotonic()
-                await self.place(self.to_scene(pos), quat)
+                scene = self.to_scene(pos)
+                # Near the pad, show the prop level: a tilted box this close to the pad would
+                # intersect it and MuJoCo's contact solver would fling the prop away.
+                if scene[2] < self.rest_z + 0.03:
+                    quat = [1.0, 0.0, 0.0, 0.0]
+                await self.place(scene, quat)
                 await asyncio.sleep(max(0.0, interval - (time.monotonic() - t0)))
         if metrics.get("fc_fault_triggered"):
             # Show the measured final pose even when the caller skips the animation.
             await self.place(self.to_scene(metrics["final_xyz"]), metrics["final_quat_wxyz"])
         if replay and frames:
-            await asyncio.sleep(0.5)
+            # Settle the prop at the measured final pose (level) so contact velocity can't carry it off.
+            final = self.to_scene(metrics.get("final_xyz", frames[-1][0]))
+            for _ in range(6):
+                await self.place(final, [1.0, 0.0, 0.0, 0.0])
+                await asyncio.sleep(0.08)
 
         # Independent read-back from the judged world.
         got = await self.world.do_command({"command": "get_prop_pose", "prop": self.prop})
         scene_xyz = got["pose"]["position"]
         on_pad = math.hypot(scene_xyz[0], scene_xyz[1]) <= 0.6 * self.scale_xy + 0.05
-        metrics["scene_drone_xyz"] = [round(float(v), 3) for v in scene_xyz]
+        metrics["scene_drone_xyz"] = [round(float(v), 4) for v in scene_xyz]
         metrics["scene_drone_on_pad"] = bool(on_pad)
         metrics["replayed_frames"] = len(frames) if replay else 0
         if metrics.get("decision") == "GO":
-            checks["judged_scene_shows_drone_home"] = bool(on_pad)
+            # The judged world must end exactly where the physics ended (mapped to scene scale),
+            # so a crash short of the pad can't show the drone parked at home.
+            want = self.to_scene(metrics["final_xyz"])
+            gap = math.dist([float(v) for v in scene_xyz[:2]], want[:2])
+            metrics["scene_vs_flight_gap_m"] = round(gap, 4)
+            checks["judged_scene_matches_flight"] = bool(gap <= 0.003)
         passed = all(checks.values())
         summary = result["summary"]
         if passed != result["passed"]:
-            summary = ("FAIL" if not passed else "PASS") + summary[4:] + " | scene check: drone not on pad"
+            summary = ("FAIL" if not passed else "PASS") + summary[4:] + " | scene check: judged world does not match the flight"
         metrics["checks"] = {k: bool(v) for k, v in checks.items()}
         metrics["inputs"] = {"h2_g": h2_g, "wind": wind, "planner": planner, "seed": seed}
         if fault_at is not None:
