@@ -15,7 +15,7 @@ def test_unannounced_failure_outbound_and_on_return(flights):
     early, late = flights[6.0], flights[134.0]
     a, b = early["metrics"], late["metrics"]
     assert a["decision"] == b["decision"] == "GO"
-    assert a["planned_need_g"] == b["planned_need_g"] == 3.55
+    assert a["planned_need_g"] == b["planned_need_g"] == 3.272
     assert a["fc_fault_phase"] == "out" and b["fc_fault_phase"] == "back"
     assert a["sampled"] and b["sampled"]
 
@@ -28,7 +28,7 @@ def test_unannounced_failure_outbound_and_on_return(flights):
     assert late["passed"] and b["landed_on_pad"] and not b["crashed"]
     assert 0.49 < b["min_battery_soc"] < 0.52
     assert math.hypot(*b["final_xyz"][:2]) < 0.6
-    assert b["h2_end_g"] == pytest.approx(2.575, abs=0.001)
+    assert b["h2_end_g"] == pytest.approx(2.6458, abs=0.001)
 
 
 def test_stack_shutdown_is_immediate_and_permanent(flights):

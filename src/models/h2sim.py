@@ -82,6 +82,7 @@ FC_CELLS = 40
 FC_AREA = 40.0        # cm^2 per cell
 FC_MAX_W = 800.0      # net rating
 FC_AUX_W = 30.0       # blower / controller parasitic
+I_PEAK = 0.921        # A/cm^2 at the peak of this stack's gross power curve
 FC_RAMP = 150.0       # W/s
 # --- buffer battery (assumption) ---
 BATT_WH = 20.0
@@ -106,7 +107,8 @@ def fc_gross_power(i):
 
 
 def fc_current_for(p_gross):
-    lo, hi = 0.0, 1.2
+    """Return current density on the rising branch of the stack power curve."""
+    lo, hi = 0.0, I_PEAK
     for _ in range(40):
         mid = (lo + hi) / 2
         if fc_gross_power(mid) < p_gross:

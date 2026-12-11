@@ -1,3 +1,5 @@
+import pytest
+
 from models import h2sim as h
 
 
@@ -6,6 +8,16 @@ def test_fuel_cell_curve_is_physical():
     assert h.fc_gross_power(1.0) > h.FC_MAX_W
     # more power costs disproportionately more hydrogen (efficiency falls with load)
     assert h.h2_rate_g_s(800) / 800 > h.h2_rate_g_s(300) / 300
+
+
+def test_fuel_cell_uses_rising_branch_through_rated_power():
+    rated_gross_w = h.FC_MAX_W + h.FC_AUX_W
+    current = h.fc_current_for(rated_gross_w)
+    assert current <= h.I_PEAK
+    assert h.fc_gross_power(current) == pytest.approx(rated_gross_w)
+
+    rates = [h.h2_rate_g_s(watts) for watts in range(int(rated_gross_w) + 1)]
+    assert all(lower < higher for lower, higher in zip(rates, rates[1:]))
 
 
 def test_calm_mission_passes():

@@ -48,9 +48,9 @@ def machine():
     [
         ({}, "GO", True, 2.1152, 1.318, None),
         ({"h2_g": 1.0}, "HOLD", True, 1.0, 1.318, None),
-        ({"h2_g": 1.3, "wind": 8, "planner": "naive"}, "GO", False, 0.1252, 1.185, None),
-        ({"h2_g": 1.3, "wind": 8}, "HOLD", True, 1.3, 3.55, None),
-        ({"h2_g": 1.3, "wind": 8, "planner": "naive", "seed": 2}, "GO", False, 0.0, 1.185, 127.76),
+        ({"h2_g": 1.3, "wind": 8, "planner": "naive"}, "GO", False, 0.1685, 1.185, None),
+        ({"h2_g": 1.3, "wind": 8}, "HOLD", True, 1.3, 3.272, None),
+        ({"h2_g": 1.3, "wind": 8, "planner": "naive", "seed": 2}, "GO", False, 0.0, 1.185, 130.43),
     ],
     ids=["calm", "low-tank", "wind-naive", "wind-safe", "tank-empty"],
 )
