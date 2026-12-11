@@ -250,14 +250,16 @@
       "version": "latest"
     },
     {
-      "executable_path": "/ABSOLUTE/PATH/TO/h2-drone/run.sh",
+      "type": "registry",
       "name": "hackathons_h2-drone",
-      "type": "local"
+      "module_id": "hackathons:h2-drone",
+      "version": "0.1.0"
     },
     {
-      "executable_path": "/ABSOLUTE/PATH/TO/h2-drone/visuals/run.sh",
+      "type": "registry",
       "name": "hackathons_scene-visuals",
-      "type": "local"
+      "module_id": "hackathons:scene-visuals",
+      "version": "0.1.0"
     }
   ],
   "services": [
