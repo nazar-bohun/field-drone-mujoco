@@ -1,0 +1,148 @@
+{
+  "source_stage": "output/full-tank/isaac-luxfer/flight.usda",
+  "source_stage_sha256": "0e819ee6d4366a031178e27a4a7985261d12d647ab3889845336a481d0d4e5ae",
+  "source_result_sha256": "5e962f87df2c3d8d1095c8267ddf9c83220c2a800f0f63b9800674678b04ea3f",
+  "source_run_key": "4378938ada56b579cf0b3d8a209018232794bc6e2bd7c1bab51cfe3c5bde0987",
+  "source_engine": {
+    "engine": "NVIDIA Isaac Sim / PhysX",
+    "integration": "standalone Kit, synchronous force steps",
+    "isaacsim_version": "5.0.0.0",
+    "platform": "Linux-6.18.48+-x86_64-with-glibc2.39",
+    "physics_dt_s": 0.03333333333333333,
+    "physics_steps": 53296,
+    "physics_elapsed_s": 1776.5334259867668,
+    "ground_contact": "native net contact force on aircraft in a ground-only collision scene",
+    "gravity_m_s2": -9.81,
+    "solver_device": "cpu",
+    "signed_reaction_torque": false,
+    "measured_pose_animation": "flight.usda",
+    "animation_camera": "/World/Camera",
+    "hardware_camera": "/World/Aircraft/Visuals/HardwareCamera"
+  },
+  "hardware_final_frame_camera": "/World/Aircraft/Visuals/HardwareCamera",
+  "usd_pose_samples": 8884,
+  "raw_render_frames": 606,
+  "usd_renderer": "Apple OpenUSD usdrecord, Storm (Metal)",
+  "aircraft_geometry": "original USD sublayer; no geometry, pose or scale changes",
+  "sampling_evidence": "On-station position and dwell are verified by recorded rigid-body poses. No physical sensor measurement was simulated.",
+  "presentation": "Composed light override, animated camera and 1 m reference grid; flight phases have different playback speeds. The presentation camera orbits gradually during hover.",
+  "altitude": "USD body centre minus native resting centre; timecode aligned by end time and rounded to 1/24 s. Tiny values below zero are displayed at zero.",
+  "battery": "Modelled buffer state of charge linearly interpolated between original trace rows and endpoints.",
+  "fuel": "Modelled tank mass linearly interpolated between original trace rows, with initial full mass and final receipt mass.",
+  "presentation_segments": [
+    {
+      "phase": "Ascent",
+      "start_sim_s": 0.0,
+      "end_sim_s": 7.3999999999999995,
+      "video_s": 3.7
+    },
+    {
+      "phase": "Outbound",
+      "start_sim_s": 7.3999999999999995,
+      "end_sim_s": 69.83333333333333,
+      "video_s": 5.0
+    },
+    {
+      "phase": "Verifying site dwell",
+      "start_sim_s": 69.83333333333333,
+      "end_sim_s": 84.83333333333333,
+      "video_s": 1.9
+    },
+    {
+      "phase": "On station",
+      "start_sim_s": 84.83333333333333,
+      "end_sim_s": 1704.4666666666667,
+      "video_s": 10.0
+    },
+    {
+      "phase": "Return to pad",
+      "start_sim_s": 1704.4666666666667,
+      "end_sim_s": 1767.3333333333333,
+      "video_s": 5.0
+    },
+    {
+      "phase": "Descent",
+      "start_sim_s": 1767.3333333333333,
+      "end_sim_s": 1776.5333333333333,
+      "video_s": 4.6
+    },
+    {
+      "phase": "Touchdown",
+      "start_sim_s": 1776.5333333333333,
+      "end_sim_s": 1776.5333333333333,
+      "video_s": 2.4
+    }
+  ],
+  "flight_metrics": {
+    "completed": true,
+    "reserve_met": true,
+    "time_s": 1776.5333333333333,
+    "airborne_s": 1776.0,
+    "measured_hover_band_s": 1759.83333333239,
+    "horizontal_pad_error_m": 5.64613272706419e-06,
+    "tank_remaining_g": 12.412791683992904,
+    "maximum_altitude_m": 6.050924532115459,
+    "site_distance_m": 300.0,
+    "sample_xyz_m": [
+      299.9999084472656,
+      1.575675570075275e-15,
+      5.999996893107891
+    ],
+    "sample_observed_s": 84.83333333333333,
+    "observed_on_site_s": 1634.633333332504,
+    "phase_events": [
+      {
+        "phase": "climb",
+        "t_s": 0.0
+      },
+      {
+        "phase": "outbound",
+        "t_s": 7.3999999999999995,
+        "x_m": -6.072772285037331e-10,
+        "y_m": -5.102719358163199e-10,
+        "z_m": 5.990500204265118,
+        "tank_g": 20.570412037037237,
+        "battery_soc": 0.8905912239905248
+      },
+      {
+        "phase": "on site",
+        "t_s": 69.83333333333333,
+        "x_m": 299.8306884765625,
+        "y_m": 3.5590323932410683e-07,
+        "z_m": 5.999996893107891,
+        "tank_g": 20.282525000002472,
+        "battery_soc": 0.8569058223979159
+      },
+      {
+        "phase": "return",
+        "t_s": 1704.4666666666667,
+        "x_m": 299.9999084472656,
+        "y_m": 1.7209676609133973e-16,
+        "z_m": 5.999996893107891,
+        "tank_g": 12.745049074098437,
+        "battery_soc": 0.1869225075469701
+      },
+      {
+        "phase": "descend",
+        "t_s": 1767.3333333333333,
+        "x_m": 0.032169438898563385,
+        "y_m": -8.09700577519834e-06,
+        "z_m": 5.999996893107891,
+        "tank_g": 12.45516388891219,
+        "battery_soc": 0.1539203891600977
+      }
+    ]
+  },
+  "video": {
+    "codec_name": "h264",
+    "width": 1152,
+    "height": 648,
+    "avg_frame_rate": "20/1",
+    "duration": "32.600000",
+    "nb_frames": "652"
+  },
+  "video_sha256": "414a5c95b8fa1473de9d411bec96c15d3f675fef577aedb515dc9a55c39e1696",
+  "poster_sha256": "4a3c6171921f0a53b4b894bcd241e8c1db4580ec2637ae9270087d76d2612405",
+  "public_receipt_sha256": "9f58198b07cc0ff70b5753e33bc944337510777098fd0929aa05b013c7984471",
+  "receipt_note": "Checksum identifies the redacted receipt included with this public release."
+}

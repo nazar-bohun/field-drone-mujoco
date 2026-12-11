@@ -2,6 +2,10 @@
 
 **The 3.000 kg concept flew for 29 min 36 s in both NVIDIA Isaac Sim and MuJoCo.** It took off, climbed to 6 m, flew 300 m to the sampling site, held station for 27 min 15 s, then returned and landed at home. The clock runs from measured liftoff to ground contact. This is a calm-air prediction with a 50 g sensor allocation and a full 20.6 g hydrogen tank. A hardware flight log is needed to establish real endurance. [Matched results](luxfer-comparison.json) · [Isaac telemetry](isaac-luxfer/result.json) · [MuJoCo telemetry](luxfer-0.2.2-mujoco.json)
 
+[Watch the 33-second flight](media/isaac-luxfer-flight.mp4). The replay follows the recorded poses from takeoff through the 300 m survey and landing. Battery and fuel overlays interpolate the simulated telemetry. [Video source and checksums](media/isaac-luxfer-video.json)
+
+![HydroDrone during the simulated environmental survey](media/isaac-luxfer-flight.jpg)
+
 | Measurement | MuJoCo 3.3.7 on Mac | Isaac Sim 5.0 / PhysX on Viam |
 |---|---:|---:|
 | Time airborne | 29 min 36 s | 29 min 36 s |
@@ -33,7 +37,9 @@ The H3 A300 weighs **720 g**, its specified regulator assembly weighs **305 g**,
 
 ## What the 3D flight verifies
 
-The two engines independently integrated gravity, rotor forces, attitude, translation and ground contact for **53,296 steps** at 30 Hz. Each ran the same controller, motor power approximation, stack limits and battery model. OpenUSD inspection verified 8,884 recorded poses, including 8,173 on station with a maximum 3D error of 0.101 m. Native ground contact and the final recorded position confirmed touchdown at home. Isaac also passed a separate motors-off free-fall and asymmetric-thrust roll check. The recorded USD contains the aircraft positions and orientations sampled from PhysX. Its hardware camera shows the dimensional cylinder and fuel-cell envelopes. The support geometry and component placement are illustrative. [Recorded flight](isaac-luxfer/flight.usda) · [Trajectory checks](isaac-luxfer/stage-audit.json) · [Labeled hardware view](media/luxfer-hardware-layout.jpg) · [Native force check](isaac-smoke/result.json)
+The two engines independently integrated gravity, rotor forces, attitude, translation and ground contact for **53,296 steps** at 30 Hz. Each ran the same controller, motor power approximation, stack limits and battery model. Isaac also passed a separate motors-off free-fall and asymmetric-thrust roll check. The recorded USD contains the aircraft positions and orientations sampled from PhysX. Its hardware camera shows the dimensional cylinder and fuel-cell envelopes. The tank and stack are visual geometry. The solver uses an idealized symmetric hull for contact and inertia. A measured center of gravity and mass distribution would test how the mounted components affect control. [Recorded flight](isaac-luxfer/flight.usda) · [Trajectory checks](isaac-luxfer/stage-audit.json) · [Labeled hardware view](media/luxfer-hardware-layout.jpg) · [Native force check](isaac-smoke/result.json)
+
+The downloaded trajectory contains **8,884 poses**. During the observation phase, all 8,173 recorded poses stayed within 0.101 m of the target. The final pose and contact telemetry both place the aircraft on the home pad.
 
 The repository’s original judge cases use scripted transfers and camera scoring. This full-tank experiment runs its own native integration on each engine. [Repeat the full mission](RUN.md)
 
